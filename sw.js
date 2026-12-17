@@ -7,7 +7,7 @@
    tiedosto poistaa VAIN omalla etuliitteellään alkavat vanhat välimuistit. */
 'use strict';
 const PREFIX = 'perheenapuri-';
-const CACHE = PREFIX + 'v1.0.0';            // Nosta versiota aina, kun mikä tahansa tiedosto muuttuu.
+const CACHE = PREFIX + 'v1.1.0';            // Nosta versiota aina, kun mikä tahansa tiedosto muuttuu.
 const ASSETS = [
   './',
   './index.html',

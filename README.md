@@ -7,6 +7,7 @@ Verkko-osoite: https://lohirosvo.github.io/perheenapuri/
 - Ei lasten tietoja, ei evästeitä. Tallennus vain, jos käyttäjä itse kytkee ”Muista valintani” päälle.
   Silloin `localStorage`-avaimeen `perheenapuri.v1.asetukset` tallentuvat vain ikäryhmä, rutiinien vaiheet ja järjestys sekä merkkiäänen valinta.
 - Ei verkkoyhteyksiä oletuksena. OpenStreetMap ladataan vasta napautuksesta.
+- Etusivun haku (versio 1.1): hakee vain sovelluksen omasta sisällöstä tällä laitteella, hakusanoja ei tallenneta eikä lähetetä. Sama hakukone kuin Hoitajanapurissa.
 
 ## Tiedostot (GitHub Pages)
 
