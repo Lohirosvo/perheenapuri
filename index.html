@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B0502C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23C8673F'/%3E%3Cstop offset='1' stop-color='%238E3B1F'/%3E%3C/linearGradient%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='1024' height='1024'%3E%3Crect width='1024' height='1024' fill='%23fff'/%3E%3Cpath transform='translate(512 570) rotate(33)' d='M0 0 C-150 -92 -164 -326 0 -326 C164 -326 150 -92 0 0Z' stroke='%23000' stroke-width='26'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='230' fill='url(%23b)'/%3E%3Cg id='art'%3E%3Ccircle cx='760' cy='222' r='52' fill='%23F2B84B'/%3E%3Cpath d='M228 438 L512 206 L796 438' fill='none' stroke='%23FFFDF8' stroke-width='46' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M262 808C300 726 412 692 512 692S724 726 762 808Z' fill='%23FFFDF8'/%3E%3Cg transform='translate(512 740) scale(0.82) translate(-512 -740)'%3E%3Cpath d='M512 740C512 676 503 620 512 566' fill='none' stroke='%23FFFDF8' stroke-width='48' stroke-linecap='round'/%3E%3Cg mask='url(%23m)'%3E%3Cpath transform='translate(512 570) rotate(-33)' d='M0 0 C-150 -92 -164 -326 0 -326 C164 -326 150 -92 0 0Z' fill='%23FFFDF8'/%3E%3C/g%3E%3Cpath transform='translate(512 570) rotate(33)' d='M0 0 C-150 -92 -164 -326 0 -326 C164 -326 150 -92 0 0Z' fill='%23F6E3D8'/%3E%3Ccircle cx='512' cy='742' r='26' fill='%232E6B45'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Perheenapuri">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Perheenapuri – kodin arjen apuri, Hoitajanapurin sisarsovellus. Toimii ilman verkkoa, ei käsittele lasten tietoja eikä lähetä mitään.">
+<title>Perheenapuri – Tanelinranta</title>
+<style>
+:root{
+  --bg:#F6F2EA; --card:#FFFDF8; --ink:#23211D; --muted:#5F584F; --line:#E2D9C9;
+  --green:#2E6B45; --green-d:#22533A; --green-soft:#E2EEE4;
+  --accent:#B0502C; --accent-d:#8E3B1F; --accent-soft:#F6E3D8; --sun:#F2B84B;
+  --yellow:#8A6A0C; --yellow-bg:#F9EDC6; --red:#A2302A; --red-bg:#F7DDD9;
+  --krm:#2F5F99; --krm-bg:#E1EAF5; --imm:#86407F; --imm-bg:#F1E2EF;
+  --mmy:#A4482A; --mmy-bg:#F7E4DA; --tty:#2E6B45; --tty-bg:#E2EEE4;
+  --klk:#8C5A08; --klk-bg:#F8EBCF;
+  --r:18px; --shadow:0 1px 2px rgba(35,33,29,.06),0 4px 14px rgba(35,33,29,.05);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:var(--round);line-height:1.2;margin:0 0 .4em;color:var(--ink)}
+h2{font-size:1.5rem}
+h3{font-size:1.12rem}
+p{margin:0 0 .7em}
+a{color:var(--green-d)}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* Yläpalkki: terrakotta erottaa Perheenapurin Hoitajanapurin vihreästä */
+header.top{background:var(--accent);color:#FFF8F2;padding:14px 0 12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{flex:none}
+.brand h1{color:#fff;font-size:1.45rem;margin:0}
+.brand .sub{font-size:.9rem;opacity:.95}
+.promise{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.promise span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;font-size:.82rem;white-space:nowrap}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab:focus-visible,.btn:focus-visible,.chip:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.age button:focus-visible,.pick:focus-visible,.dur:focus-visible,.rcard:focus-visible{outline:3px solid #7FB08E;outline-offset:2px}
+
+main{padding:18px 0 80px}
+#stage,#rStage,#siirtyma,#codeOut{scroll-margin-top:70px}
+section.view{display:none}
+section.view.active{display:block}
+.lead{color:var(--muted);max-width:62ch}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.stack>*+*{margin-top:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600;min-height:44px;text-decoration:none;color:inherit}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-d)}
+.btn.ghost{background:transparent}
+.btn.small{min-height:36px;padding:6px 10px;font-size:.9rem;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+label.f{display:block;font-size:.88rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+select,input[type=text],input[type=number],textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:44px}
+.fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:760px){.fields.f4{grid-template-columns:repeat(4,1fr)}}
+
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.a-krm{background:var(--krm-bg);color:var(--krm)}
+.a-imm{background:var(--imm-bg);color:var(--imm)}
+.a-mmy{background:var(--mmy-bg);color:var(--mmy)}
+.a-tty{background:var(--tty-bg);color:var(--tty)}
+.a-klk{background:var(--klk-bg);color:var(--klk)}
+.chip.both{background:var(--green);color:#fff}
+.chip.home{background:var(--accent-soft);color:var(--accent-d)}
+.chip.tr{background:#E6EEF6;color:#2F5F99}
+.chip.ok{background:var(--green-soft);color:var(--green-d)}
+.chip.chk{background:var(--yellow-bg);color:var(--yellow)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;color:var(--muted)}
+.src{font-size:.8rem;color:var(--muted);margin-top:8px}
+.tip{background:var(--green-soft);border-radius:12px;padding:8px 12px;font-size:.92rem;margin-top:8px}
+.tip b{color:var(--green-d)}
+.tip.home{background:var(--accent-soft)}
+.tip.home b{color:var(--accent-d)}
+.tip.safe{background:var(--yellow-bg)}
+.tip.safe b{color:var(--yellow)}
+
+/* Tänään */
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.age{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.age button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;min-height:44px}
+.age button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-d)}
+.quick{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:700px){.quick{grid-template-columns:repeat(3,1fr)}}
+.quick button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;cursor:pointer;min-height:88px}
+.quick button b{display:block;font-family:var(--round);font-size:1.02rem;margin-bottom:2px}
+.quick button span{font-size:.85rem;color:var(--muted)}
+.notice{border-left:6px solid var(--accent);background:var(--card)}
+.daytip{border-left:6px solid var(--green)}
+.daytip .q{font-family:var(--round);font-size:1.15rem;line-height:1.35;margin-bottom:6px}
+.switch{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.switch input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--green)}
+
+/* Leikit */
+.bank{display:grid;gap:12px}
+@media(min-width:700px){.bank{grid-template-columns:1fr 1fr}}
+.act h3{margin-bottom:4px}
+.act p{font-size:.95rem}
+.count{font-size:.9rem;color:var(--muted);margin:6px 0 10px}
+.focusbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:.92rem}
+
+/* Tilannekortit */
+details.sit{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+details.sit+details.sit{margin-top:10px}
+details.sit summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;gap:12px;align-items:center}
+details.sit summary::-webkit-details-marker{display:none}
+details.sit summary .em{font-size:1.6rem;line-height:1}
+details.sit summary .t{font-family:var(--round);font-weight:700;font-size:1.06rem}
+details.sit summary .s{font-size:.88rem;color:var(--muted)}
+details.sit summary .chev{margin-left:auto;transition:transform .2s;color:var(--muted)}
+details.sit[open] summary .chev{transform:rotate(90deg)}
+.sitbody{padding:0 16px 16px}
+.sitbody h4{margin:12px 0 4px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.sitbody ul{margin:0;padding-left:20px}
+.sitbody li{margin:2px 0}
+.need{background:var(--green-soft);border-radius:12px;padding:10px 12px}
+.h-try{color:var(--green-d)} .h-avoid{color:var(--red)} .h-why{color:var(--muted)}
+
+/* Rytmi */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:none;background:var(--card);padding:8px 14px;cursor:pointer;font-weight:700;min-height:44px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-d)}
+.steps{list-style:none;margin:10px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.steps li:first-child{border-top:none}
+.steps .e{font-size:1.5rem;width:36px;text-align:center}
+.steps li.off .e,.steps li.off .l{opacity:.4}
+.steps label{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600}
+.steps input{width:22px;height:22px;min-height:0;accent-color:var(--green)}
+#rStage{display:none;background:#FBF7EF;border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:14px}
+#rStage.on{display:block}
+#rStage:fullscreen{border-radius:0;overflow:auto;padding:24px}
+.rtitle{font-family:var(--round);font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:4px}
+.rprog{text-align:center;color:var(--muted);font-weight:600;margin-bottom:12px}
+.rgrid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:620px){.rgrid{grid-template-columns:repeat(4,1fr)}}
+.rcard{position:relative;border:3px solid var(--line);background:#fff;border-radius:20px;padding:14px 6px;cursor:pointer;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.rcard .n{position:absolute;top:8px;left:10px;font-weight:700;color:var(--muted);font-size:.9rem}
+.rcard .e{font-size:3rem;line-height:1}
+#rStage:fullscreen .rcard .e{font-size:4.5rem}
+.rcard .l{font-family:var(--round);font-weight:700;font-size:1.05rem}
+.rcard[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft)}
+.rcard[aria-pressed="true"] .e{opacity:.45}
+.rcard[aria-pressed="true"]::after{content:"✓";position:absolute;top:6px;right:10px;font-size:1.5rem;font-weight:800;color:var(--green)}
+.rdone{text-align:center;font-family:var(--round);font-weight:700;color:var(--accent);min-height:1.6em;margin-top:10px;font-size:1.2rem}
+
+/* Siirtymäapuri (sama kuin Hoitajanapurissa) */
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pick{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 4px;cursor:pointer;text-align:center;min-height:84px}
+.pick .e{font-size:2rem;line-height:1.1;display:block}
+.pick .l{font-size:.85rem;font-weight:600}
+.pick[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft)}
+.durs{display:flex;gap:8px;flex-wrap:wrap}
+.dur{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;min-height:44px}
+.dur[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft)}
+#stage{background:#FBF7EF;border:1px solid var(--line);border-radius:24px;padding:20px;text-align:center;display:none}
+#stage.on{display:block}
+#stage:fullscreen{border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FBF7EF}
+.st-next{font-family:var(--round);font-size:1.5rem;font-weight:700}
+.ringbox{position:relative;width:min(70vw,320px);height:min(70vw,320px);margin:12px auto}
+#stage:fullscreen .ringbox{width:min(60vh,60vw);height:min(60vh,60vw)}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringbox .bigemoji{font-size:clamp(3rem,16vw,6.5rem);line-height:1}
+#stage:fullscreen .bigemoji{font-size:16vh}
+.ringbox .time{font-family:var(--round);font-size:clamp(1.6rem,7vw,2.8rem);font-weight:700;font-variant-numeric:tabular-nums}
+.st-rhyme{font-family:var(--round);font-size:1.25rem;max-width:30ch;margin:6px auto 14px}
+#stage:fullscreen .st-rhyme{font-size:2.2rem}
+.st-msg{font-weight:700;color:var(--accent);min-height:1.5em}
+.done .bigemoji{animation:pop .6s ease-out 2}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* Suositukset */
+.rec h3{display:flex;gap:8px;align-items:center}
+.rec ul{margin:6px 0 0;padding-left:0;list-style:none}
+.rec li{padding:10px 0;border-top:1px dashed var(--line)}
+.rec li:first-child{border-top:none}
+.rec .who{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+
+/* Päiväkoti */
+.qbig{font-family:var(--round);font-size:1.3rem;line-height:1.35;margin:6px 0 10px}
+.codeok{border-left:6px solid var(--green)}
+.coderr{background:var(--red-bg);color:var(--red);border-radius:12px;padding:10px 12px;font-weight:600}
+.checklist{margin:6px 0 0;padding-left:20px}
+.checklist li{margin:6px 0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em}
+
+/* Jaksaminen */
+.tel{list-style:none;margin:0;padding:0}
+.tel li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.tel li:first-child{border-top:none}
+.tel .nm{font-weight:700}
+.tel .wh{font-size:.88rem;color:var(--muted)}
+.tel a.num{font-family:var(--round);font-weight:700;font-size:1.05rem;white-space:nowrap;text-decoration:none;background:var(--green-soft);color:var(--green-d);border-radius:12px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}
+.tel li.sos a.num{background:var(--red);color:#fff}
+
+/* Kartta */
+#mapSvg svg{width:100%;height:auto;display:block;border-radius:14px;background:#F3EFE4}
+.poi{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.poi .pin{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.poi h3{margin:0 0 2px}
+.parks{columns:2;column-gap:18px;font-size:.9rem;padding-left:18px;margin:6px 0}
+.parks li{break-inside:avoid;margin:2px 0}
+@media(max-width:520px){.parks{columns:1}}
+#osmBox iframe{width:100%;height:380px;border:1px solid var(--line);border-radius:14px}
+
+/* Lähteet */
+.srclist{padding-left:20px}
+.srclist li{margin:8px 0}
+.srclist .what{display:block;font-size:.88rem;color:var(--muted)}
+.principles li{margin:6px 0}
+
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;max-width:min(92vw,520px);box-shadow:0 8px 30px rgba(0,0,0,.25);transition:transform .3s,visibility .3s;z-index:50;display:flex;gap:12px;align-items:center;visibility:hidden}
+#toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+#toast button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:6px 10px;cursor:pointer}
+
+footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85rem;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  header.top,nav.tabs,.noprint,footer.foot,#toast{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .card,details.sit{box-shadow:none;border-color:#bbb}
+  section.view{display:none!important}
+  section.view.active{display:block!important}
+  details.sit{break-inside:avoid}
+  #rStage.on{border:none;padding:0}
+  .rcard{break-inside:avoid;min-height:110px}
+  body.print-routine section.view.active>*:not(#rStage){display:none!important}
+  body.print-vasu section.view.active>*:not(#vasuCard){display:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+        <circle cx="23" cy="23" r="23" fill="#FFF8F2"/>
+        <g transform="translate(23 24) scale(0.058) translate(-512 -540)">
+          <mask id="pgap" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><path transform="translate(512 570) rotate(33)" d="M0 0 C-150 -92 -164 -326 0 -326 C164 -326 150 -92 0 0Z" stroke="#000" stroke-width="30"/></mask>
+          <path d="M228 438 L512 206 L796 438" fill="none" stroke="#B0502C" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M262 808C300 726 412 692 512 692S724 726 762 808Z" fill="#F6E3D8"/>
+          <g transform="translate(512 740) scale(0.82) translate(-512 -740)">
+            <path d="M512 740C512 676 503 620 512 566" fill="none" stroke="#B0502C" stroke-width="54" stroke-linecap="round"/>
+            <g mask="url(#pgap)"><path transform="translate(512 570) rotate(-33)" d="M0 0 C-150 -92 -164 -326 0 -326 C164 -326 150 -92 0 0Z" fill="#D9825F"/></g>
+            <path transform="translate(512 570) rotate(33)" d="M0 0 C-150 -92 -164 -326 0 -326 C164 -326 150 -92 0 0Z" fill="#B0502C"/>
+            <circle cx="512" cy="742" r="32" fill="#2E6B45"/>
+          </g>
+        </g>
+      </svg>
+      <div>
+        <h1>Perheenapuri</h1>
+        <div class="sub">Kodin arjen apuri · Tanelinranta, Seinäjoki – lapsen puolella</div>
+      </div>
+    </div>
+    <div class="promise" aria-label="Sovelluksen lupaukset">
+      <span>● Vihreä: ei lasten tietoja</span>
+      <span>Ei evästeitä</span>
+      <span>Toimii ilman verkkoa</span>
+      <span>Ei korvaa neuvolaa</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Osiot">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-tab="tanaan">Tänään</button>
+    <button class="tab" role="tab" data-tab="rytmi">Arjen rytmi</button>
+    <button class="tab" role="tab" data-tab="leikit">Leikit</button>
+    <button class="tab" role="tab" data-tab="retket">Lähiretket</button>
+    <button class="tab" role="tab" data-tab="tunteet">Lapsen puolella</button>
+    <button class="tab" role="tab" data-tab="suositukset">Suositukset</button>
+    <button class="tab" role="tab" data-tab="paivakoti">Päiväkoti</button>
+    <button class="tab" role="tab" data-tab="jaksaminen">Jaksaminen</button>
+    <button class="tab" role="tab" data-tab="lahteet">Lähteet</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- TÄNÄÄN -->
+<section class="view" id="v-tanaan" aria-labelledby="h-tanaan">
+  <div class="stack">
+    <div class="hero">
+      <h2 id="h-tanaan">Hyvää päivää – mistä aloitetaan?</h2>
+      <p class="lead">Perheenapuri kokoaa arjen rutiinit, leikit, tunnetaitojen keinot ja viranomaisten suositukset yhteen paikkaan. Perheenapuri on lastenhoitajien Hoitajanapurin sisarsovellus: leikit, siirtymälorut ja rauhoittumiskeinot ovat samat kuin siinä.</p>
+      <label class="f" id="ageLbl">Lapsen ikä</label>
+      <div class="age" role="group" aria-labelledby="ageLbl" id="ageSel"></div>
+      <div class="quick">
+        <button data-go="rytmi"><b>Aamu tai ilta</b><span>Rutiinikortti ja siirtymäajastin</span></button>
+        <button data-go="leikit"><b>Leikki-idea</b><span>Kotiin ja lähiluontoon</span></button>
+        <button data-go="tunteet"><b>Hankala hetki?</b><span>Lapsen puolella -kortit</span></button>
+        <button data-go="paivakoti"><b>Päiväkodin vinkki</b><span>Lue Jatka kotona -koodi</span></button>
+        <button data-go="suositukset"><b>Suositukset</b><span>Uni, ruoka, liike, ruutuaika</span></button>
+        <button data-go="jaksaminen"><b>Tukinumerot</b><span>Neuvola, MLL, 112</span></button>
+      </div>
+    </div>
+
+    <div class="card notice">
+      <h3>Tärkeää tietää</h3>
+      <p>Perheenapuri ei korvaa neuvolaa, lääkäriä eikä päiväkodin virallista viestintäkanavaa. Lapsen terveydestä ja kehityksestä kannattaa kysyä neuvolasta. Päiväkotiin liittyvät viestit, kuten poissaolot, kerrotaan päiväkodin omassa kanavassa.</p>
+      <p style="margin:0"><b>Hätätilanteessa soita 112.</b> Muut tukinumerot löytyvät Jaksaminen-osiosta.</p>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">Kokeile tänään</h3>
+        <button class="btn small ghost noprint" id="todayNew">Uudet ehdotukset ›</button>
+      </div>
+      <div id="todayActs" class="grid g2" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card daytip">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">Päivän muistutus</h3>
+        <button class="btn small ghost noprint" id="nextTip">Seuraava ›</button>
+      </div>
+      <p class="q" id="tipText"></p>
+      <div class="src" id="tipSrc"></div>
+    </div>
+
+    <div class="card noprint" id="settingsCard">
+      <h3>Asetukset tällä laitteella</h3>
+      <label class="switch"><input type="checkbox" id="remember"> <span>Muista valintani tällä laitteella</span></label>
+      <p class="src" style="margin-top:6px">Oletuksena mitään ei tallenneta. Jos laitat tämän päälle, puhelimeen tallennetaan vain: valittu ikäryhmä, rutiinikorttien vaiheet ja järjestys sekä merkkiäänen valinta. Ei nimiä, ei terveystietoja eikä mitään, mitä kirjoitat. Tietoa ei lähetetä minnekään.</p>
+      <div class="row"><button class="btn small" id="forget">Tyhjennä tallennetut tiedot</button><span class="meta" id="rememberInfo"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARJEN RYTMI -->
+<section class="view" id="v-rytmi" aria-labelledby="h-rytmi">
+  <h2 id="h-rytmi">Arjen rytmi</h2>
+  <p class="lead">Kuvakortti näyttää lapselle, mitä tapahtuu seuraavaksi. Valitse vaiheet ja järjestys, näytä kortti lapselle ja anna hänen itse merkitä tehty vaihe. Kuvat ja siirtymälorut ovat samat kuin Hoitajanapurissa.</p>
+  <div class="card noprint">
+    <div class="row" style="justify-content:space-between">
+      <div class="seg" role="group" aria-label="Rutiini"><button data-r="aamu" aria-pressed="true">☀️ Aamu</button><button data-r="ilta" aria-pressed="false">🌙 Ilta</button></div>
+      <div class="row">
+        <button class="btn primary" id="rShow">Näytä lapselle</button>
+        <button class="btn" id="rPrint">Tulosta kortti</button>
+      </div>
+    </div>
+    <ul class="steps" id="rSteps"></ul>
+    <div class="row" style="margin-top:8px"><button class="btn small ghost" id="rReset">Palauta oletusvaiheet</button></div>
+  </div>
+  <div id="rStage" aria-live="polite">
+    <div class="rtitle" id="rTitle"></div>
+    <div class="rprog noprint" id="rProg"></div>
+    <div class="rgrid" id="rGrid"></div>
+    <div class="rdone noprint" id="rDone"></div>
+    <div class="row noprint" style="justify-content:center;margin-top:12px">
+      <button class="btn" id="rAgain">Aloita alusta</button>
+      <button class="btn" id="rFull">Koko näyttö</button>
+      <button class="btn" id="rClose">Sulje</button>
+    </div>
+  </div>
+
+  <h2 style="margin-top:28px" id="siirtyma">Siirtymäapuri</h2>
+  <p class="lead">Ennakointi helpottaa siirtymiä: kerro ensin, mitä seuraavaksi tapahtuu, ja käynnistä sitten ajastin. Sama ajastin ja samat lorut ovat Hoitajanapurissa.</p>
+  <div class="card noprint" id="trSetup">
+    <label class="f">Mitä seuraavaksi?</label>
+    <div class="picks" id="trPicks"></div>
+    <label class="f" style="margin-top:14px">Aikaa</label>
+    <div class="durs" id="trDurs"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="trStart">Käynnistä ajastin</button>
+      <label class="row" style="gap:6px;font-weight:600"><input type="checkbox" id="trSound" checked style="width:20px;height:20px;min-height:0"> Lempeä merkkiääni</label>
+    </div>
+  </div>
+  <div id="stage" aria-live="polite">
+    <div class="st-next" id="stNext"></div>
+    <div class="ringbox">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#EDE6DA" stroke-width="16"/>
+        <circle id="ring" cx="100" cy="100" r="88" fill="none" stroke="#2E6B45" stroke-width="16" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0"/>
+      </svg>
+      <div class="mid"><div class="bigemoji" id="stEmoji"></div><div class="time" id="stTime"></div></div>
+    </div>
+    <div class="st-rhyme" id="stRhyme"></div>
+    <div class="st-msg" id="stMsg"></div>
+    <div class="row noprint" style="justify-content:center;margin-top:10px">
+      <button class="btn" id="stPause">Tauko</button>
+      <button class="btn" id="stFull">Koko näyttö</button>
+      <button class="btn" id="stStop">Lopeta</button>
+    </div>
+  </div>
+  <p class="src">Perusta: Vasu 2022 mainitsee kuvat kommunikoinnin tukena; lasten haastatteluissa kuvitettu päiväjärjestys ja rutiinien tunteminen helpottivat siirtymiä (Theseus); tutut iltarutiinit voi aloittaa jo vastasyntyneelle (Helsingin kaupunki: Vauvan uni). Lorut ovat Hoitajanapurin ja Perheenapurin omia.</p>
+</section>
+
+<!-- LEIKIT -->
+<section class="view" id="v-leikit" aria-labelledby="h-leikit">
+  <h2 id="h-leikit">Leikit kotiin ja lähiluontoon</h2>
+  <p class="lead">Leikit, joissa on merkki <span class="chip both">Myös Hoitajanapurissa</span>, ovat samoja kuin lastenhoitajien Hoitajanapurin leikkipankissa. Jos leikki on lapselle tuttu päiväkodista, hän voi opettaa sen sinulle. Jokaisessa on kotivinkki ja keino, jolla lapsi pääsee vaikuttamaan.</p>
+  <div class="card noprint">
+    <div class="fields f4">
+      <div><label class="f" for="bIka">Ikä</label><select id="bIka"><option value="">Kaikki</option><option value="0">Vauva (0–1 v)</option><option value="1">1–3 v</option><option value="2">3–5 v</option><option value="3">5–6 v ja eskari</option></select></div>
+      <div><label class="f" for="bPaikka">Paikka</label><select id="bPaikka"><option value="">Sisällä ja ulkona</option><option value="sisa">Sisällä</option><option value="ulko">Ulkona</option><option value="tr">Tanelinrannan lähiretket</option></select></div>
+      <div><label class="f" for="bAlue">Vasun alue</label><select id="bAlue"><option value="">Kaikki alueet</option></select></div>
+      <div><label class="f" for="bLiike">Liike</label><select id="bLiike"><option value="">Kaikki</option><option value="0">Rauhallinen</option><option value="1">Kevyt liike</option><option value="2">Reipas liike</option></select></div>
+    </div>
+    <div style="margin-top:12px"><label class="f" for="bHaku">Hae</label><input type="text" id="bHaku" placeholder="esim. lumi, satu, pallo"></div>
+  </div>
+  <div class="count" id="bCount"></div>
+  <div id="bFocus"></div>
+  <div class="bank" id="bankList"></div>
+</section>
+
+<!-- LÄHIRETKET -->
+<section class="view" id="v-retket" aria-labelledby="h-retket">
+  <h2 id="h-retket">Lähiretket Tanelinrannassa</h2>
+  <p class="lead">Samat lähikohteet kuin Hoitajanapurin aluekartassa. Kaavio toimii ilman verkkoa. Tarkan kartan katuineen voit avata OpenStreetMapista.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Lähialueen kaavio</h3>
+      <div id="mapSvg"></div>
+      <p class="src">Kaavio näyttää kohteiden suunnan ja etäisyyden linnuntietä päiväkodilta – ei katuja, polkuja eikä lammen muotoa. Sijainnit: päiväkoti Fonecta-hakemiston osoitekoordinaateista, Tanelinlampi ja uimaranta Seinäjoen kaupungin asiakirjoista.</p>
+    </div>
+    <div class="stack"><div id="poiList" class="stack"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Perheen retkimuistilista</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li>Heijastimet kaikille, myös aikuisille.</li>
+        <li>Vaatetus sään mukaan ja vaihtovaatteet pienille.</li>
+        <li>Rannalla aikuinen on aina lapsen ja veden välissä.</li>
+        <li>Talvella jäälle ei mennä – Tanelinlammella on avanto.</li>
+        <li>Tiet ylitetään suojatietä pitkin, pienet kädestä pitäen.</li>
+        <li>Juomavesi ja välipala mukaan – retki jatkuu iloisempana.</li>
+      </ul>
+      <p class="src">Perheenapurin oma muistilista. Avanto: Visit Seinäjoki (Tanelinlammen avantosauna, Lampitie).</p>
+    </div>
+    <div class="card">
+      <h3>Lähialueen leikkipuistot</h3>
+      <p style="font-size:.92rem">Seinäjoen kaupungin leikkipuistolista 2024. Katso reitti verkkokartasta ennen retkeä.</p>
+      <div id="parkList"></div>
+    </div>
+  </div>
+  <div class="card noprint" style="margin-top:14px">
+    <h3>Verkkokartta</h3>
+    <p style="font-size:.95rem">Verkkokartta ladataan OpenStreetMapista vasta, kun napautat painiketta. Silloin laitteesi ottaa yhteyden OpenStreetMapin palvelimeen, ja kartalla on voimassa OpenStreetMapin oma tietosuojakäytäntö. Lasten tietoja ei lähetetä.</p>
+    <div class="row"><button class="btn primary" id="osmBtn">Näytä verkkokartta</button><a class="btn" id="osmLink" target="_blank" rel="noopener noreferrer">Avaa OpenStreetMapissa</a></div>
+    <div id="osmBox" style="margin-top:12px"></div>
+    <p class="src">Karttatiedot © OpenStreetMapin tekijät (ODbL).</p>
+  </div>
+</section>
+
+<!-- LAPSEN PUOLELLA -->
+<section class="view" id="v-tunteet" aria-labelledby="h-tunteet">
+  <h2 id="h-tunteet">Lapsen puolella – tunteet ja hankalat hetket</h2>
+  <p class="lead">Samat periaatteet kuin Hoitajanapurin tilannekorteissa: mitä lapsi tarvitsee, mitä kannattaa kokeilla ja mitä välttää. Kortit ovat yleisiä periaatteita, eivät diagnooseja. Jos huoli toistuu, siitä voi puhua neuvolassa.</p>
+  <div class="card" style="margin-bottom:14px">
+    <h3>Yhteiset rauhoittumiskeinot – samat kuin Hoitajanapurissa</h3>
+    <ol style="margin:0;padding-left:22px" id="calmList"></ol>
+    <p style="margin:10px 0 4px;font-weight:600">Kun tunne on laantunut, nämä leikit auttavat palautumaan:</p>
+    <div class="row" id="calmActs"></div>
+    <p class="src">Lähde: Koivuniemi ym. 2021 (JECER); Kesäläinen, Helsingin yliopisto – pieni lapsi tarvitsee aikuisen kanssasäätelyä. Keinot ovat samat kuin Hoitajanapurin Kiukku-kortissa.</p>
+  </div>
+  <div id="sitList"></div>
+</section>
+
+<!-- SUOSITUKSET -->
+<section class="view" id="v-suositukset" aria-labelledby="h-suositukset">
+  <h2 id="h-suositukset">Suositukset ikäkausittain</h2>
+  <p class="lead">Viranomaisten ja kaupunkien neuvolamateriaalien suositukset tiiviisti. Suositus on suunta, ei arvosana – jokainen lapsi ja perhe on erilainen. Neuvola auttaa soveltamaan.</p>
+  <div class="age" role="group" aria-label="Lapsen ikä" id="ageSel2"></div>
+  <div class="grid g2" id="recList"></div>
+  <p class="src"><span class="chip ok">Tarkistettu</span> = tarkistettu viranomaisen tai kaupungin julkaisusta 17.12.2026. <span class="chip chk">Vahvista neuvolasta</span> = suositus on juuri uudistunut tai yksityiskohta vaihtelee lapsen mukaan.</p>
+</section>
+
+<!-- PÄIVÄKOTI -->
+<section class="view" id="v-paivakoti" aria-labelledby="h-paivakoti">
+  <h2 id="h-paivakoti">Päiväkotiyhteistyö</h2>
+  <p class="lead">Koti ja päiväkoti tukevat toisiaan, kun leikit, sanat ja rutiinit ovat tuttuja molemmissa. Asiat lapsesta kerrotaan päiväkodin omassa viestintäkanavassa tai kasvotusten – ei tässä sovelluksessa.</p>
+  <div class="grid g2">
+    <div class="card" id="codeCard">
+      <h3>Jatka kotona -koodi</h3>
+      <p style="font-size:.95rem">Päiväkoti voi antaa viikon koodin tai QR-koodin, esimerkiksi ilmoitustaululla. Koodissa on vain viikon teema ja leikkien tunnisteet – ei nimiä eikä viestejä. Puhelimen kameralla luettu QR-koodi avaa Perheenapurin suoraan.</p>
+      <label class="f" for="codeIn">Koodi</label>
+      <input type="text" id="codeIn" class="mono" placeholder="esim. K1-T01-A033-A051-X" maxlength="300" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="codeRead">Lue koodi</button><button class="btn" id="codeDemo">Kokeile esimerkkiä</button></div>
+      <div id="codeOut" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h3>Parempia kysymyksiä päiväkotipäivästä</h3>
+      <p style="font-size:.95rem">”Mitä teit tänään?” saa usein vastauksen ”en mitään”. Tarkempi kysymys avaa juttua helpommin.</p>
+      <p class="qbig" id="qText"></p>
+      <div class="row noprint"><button class="btn" id="qNext">Uusi kysymys</button></div>
+      <ul class="checklist" style="margin-top:12px;font-size:.95rem">
+        <li>Kysy rauhallisessa hetkessä – juttu aukeaa usein vasta iltapalalla tai iltasadun jälkeen.</li>
+        <li>Kerro ensin omasta päivästäsi.</li>
+        <li>Pienen lapsen kanssa nimeä asioita ja anna vaihtoehtoja: ”Olitteko ulkona? Oliko lunta?”</li>
+        <li>Jos lapsi ei halua kertoa, se on ok.</li>
+      </ul>
+      <p class="src">Perheenapurin omia vinkkejä.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px" id="vasuCard">
+    <h3>Valmistautuminen vasu-keskusteluun</h3>
+    <p style="font-size:.95rem">Lapsen varhaiskasvatussuunnitelma (vasu) laaditaan yhdessä huoltajan kanssa, ja lapsen oma mielipide ja toiveet selvitetään. Kysymykset auttavat valmistautumaan. <b>Kirjoita vastaukset paperille tai kerro ne keskustelussa – älä tähän sovellukseen äläkä tekoälyyn.</b></p>
+    <div class="grid g2">
+      <div>
+        <p style="font-weight:700;margin:6px 0 0">Mieti etukäteen</p>
+        <ul class="checklist">
+          <li>Mistä lapsi innostuu kotona juuri nyt?</li>
+          <li>Mikä auttaa häntä rauhoittumaan?</li>
+          <li>Mitä uutta hän on oppinut viime aikoina?</li>
+          <li>Missä arjen tilanteessa hän kaipaa vielä aikuisen apua – pukemisessa, siirtymissä, kaverileikeissä?</li>
+          <li>Mistä kavereista tai leikeistä hän kertoo kotona?</li>
+          <li>Mitä kodin rutiineja tai sanoja voisi käyttää samalla tavalla päiväkodissa?</li>
+          <li>Mitä toivot tältä kaudelta?</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:700;margin:6px 0 0">Kysy lapselta</p>
+        <ul class="checklist">
+          <li>Mikä päiväkodissa on kivointa?</li>
+          <li>Mikä on vaikeaa tai tylsää?</li>
+          <li>Mitä haluaisit oppia?</li>
+          <li>Kenen kanssa tykkäät leikkiä?</li>
+          <li>Jos saisit päättää yhden asian päiväkodissa, mikä se olisi?</li>
+        </ul>
+        <div class="tip"><b>Vinkki:</b> Kirjaa lapsen vastaukset paperille sanasta sanaan, kuten sadutuksessa, ja ota paperi mukaan keskusteluun.</div>
+      </div>
+    </div>
+    <div class="row noprint" style="margin-top:12px"><button class="btn" id="vasuPrint">Tulosta kysymykset</button></div>
+    <p class="src">Lähteet: Varhaiskasvatuslaki 540/2018, 23 §; Opetushallitus: Varhaiskasvatussuunnitelman perusteet 2022. Kysymykset ovat Perheenapurin omia.</p>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Kohti eskaria</h3>
+      <ul class="checklist" style="font-size:.95rem">
+        <li>Esiopetukseen osallistutaan oppivelvollisuuden alkamista edeltävänä vuonna. Uudet esiopetuksen perusteet ovat olleet voimassa 1.8.2025 alkaen.</li>
+        <li>Tanelinrannan päiväkodissa esiopetusta on klo 8–12. Eskariryhmiä ovat Karhuluola, Huvikumpu, Kesäkumpu ja metsäeskari Vaahteramäki.</li>
+        <li>Lukutaitoa ei tarvita. Riimi- ja äänneleikit vahvistavat valmiuksia leikin kautta – kokeile Riimirallia, Äänne-etsiviä ja Numeroetsiviä.</li>
+        <li>Omatoimisuutta voi harjoitella arjessa: pukeminen, vessa ja omista tavaroista huolehtiminen.</li>
+      </ul>
+      <div class="row noprint"><button class="btn small" data-actid="A002">Riimiralli</button><button class="btn small" data-actid="A007">Äänne-etsivät</button><button class="btn small" data-actid="A034">Numeroetsivät</button></div>
+      <p class="src">Lähteet: Perusopetuslaki 628/1998, 26 a §; Opetushallitus: Esiopetuksen opetussuunnitelman perusteet (voimaan 1.8.2025); Seinäjoen kaupunki: Tanelinrannan päiväkoti (ryhmät ja aukiolo Hoitajanapurin tarkistuksen mukaan 16.12.2026). Arjen vinkit ovat Perheenapurin omia.</p>
+    </div>
+    <div class="card">
+      <h3>Viestit päiväkotiin</h3>
+      <p style="font-size:.95rem">Poissaolot, terveyteen liittyvät asiat ja huolet kerrotaan päiväkodin omassa viestintäkanavassa tai kasvotusten henkilökunnalle. Perheenapuri ei lähetä viestejä eikä vastaanota niitä.</p>
+      <p style="font-size:.95rem">Kerro henkilökunnalle myös kodin hyvät keinot: mikä sana, laulu tai rutiini auttaa juuri teidän lastanne. Silloin keinot voivat olla samat molemmissa paikoissa.</p>
+      <p class="src">Tanelinrannan päiväkoti: Lehmustie 2, 60510 Hyllykallio · aukiolo 6.30–16.30 (Seinäjoen kaupunki).</p>
+    </div>
+  </div>
+</section>
+
+<!-- JAKSAMINEN -->
+<section class="view" id="v-jaksaminen" aria-labelledby="h-jaksaminen">
+  <h2 id="h-jaksaminen">Vanhemman jaksaminen</h2>
+  <div class="grid g2">
+    <div class="stack">
+      <div class="card">
+        <h3>Riittävän hyvä riittää</h3>
+        <p style="font-size:.95rem">Täydellistä vanhempaa ei ole. Lapselle riittää aikuinen, joka on enimmäkseen saatavilla ja korjaa, kun jokin menee pieleen. Väsymys ja turhautuminen kuuluvat lapsiperheen arkeen – ne eivät tee kenestäkään huonoa vanhempaa.</p>
+        <p style="font-size:.95rem;margin:0">Apua kannattaa pyytää ajoissa: kumppanilta, läheisiltä, neuvolasta tai auttavista puhelimista. Neuvolassa voi ottaa puheeksi myös oman jaksamisen.</p>
+        <p class="src">Perheenapurin oma teksti.</p>
+      </div>
+      <div class="card">
+        <h3>Kun oma pinna kiristyy</h3>
+        <ol style="margin:0;padding-left:22px;font-size:.95rem">
+          <li>Varmista, että lapsi on turvassa. Vauvan voi laskea selälleen omaan sänkyyn.</li>
+          <li>Ota hetki itsellesi: hengitä, juo vettä, mene hetkeksi toiseen huoneeseen.</li>
+          <li>Palaa, kun olet rauhallisempi. Korjaa tarvittaessa: ”Suutuin, anteeksi. Nyt olen taas tässä.”</li>
+          <li>Jos tunne toistuu usein, puhu siitä neuvolassa tai soita Vanhempainpuhelimeen.</li>
+        </ol>
+        <div class="tip safe"><b>Tärkeä:</b> Vauvaa ei saa koskaan ravistella. Se ei rauhoita vauvaa ja on hengenvaarallista.</div>
+        <p class="src">Lähde: Helsingin kaupunki: Vauvan itku (vuorottelu, avun pyytäminen, ravistelun vaara). Muut kohdat ovat Perheenapurin omia.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Tukinumerot</h3>
+      <ul class="tel" id="telList"></ul>
+      <p class="src">Numerot ja ajat tarkistettu 17.12.2026: Etelä-Pohjanmaan hyvinvointialueen Seinäjoen esite 5/2026, MLL:n Vanhempainpuhelimen sivu (päivitetty 14.12.2026), HUS Myrkytystietokeskus, MIELI ry, Nollalinja. Loma-aikoina päivystyksissä voi olla taukoja – tarkista ajankohtaiset tiedot palvelun omilta sivuilta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LÄHTEET -->
+<section class="view" id="v-lahteet" aria-labelledby="h-lahteet">
+  <h2 id="h-lahteet">Lähteet ja periaatteet</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Perheenapurin periaatteet</h3>
+      <ul class="principles">
+        <li><b>Vihreä:</b> sovellukseen ei kirjoiteta lasten nimiä, kuvia, terveystietoja eikä muita tietoja.</li>
+        <li><b>Ei tallennusta oletuksena:</b> kaikki katoaa, kun suljet sivun. Ei evästeitä. Jos itse laitat päälle ”Muista valintani”, laitteelle tallennetaan vain ikäryhmä, rutiinien vaiheet ja merkkiäänen valinta.</li>
+        <li><b>Ei verkkoa:</b> sovellus toimii yhtenä tiedostona ilman yhteyttä. Lähdelinkit ja verkkokartta avautuvat vain, jos itse napautat niitä.</li>
+        <li><b>Ei korvaa ammattilaisia:</b> neuvola, lääkäri ja päiväkodin oma viestintäkanava ovat oikeat paikat lapsen asioille.</li>
+        <li><b>Lapsen puolella:</b> lapsen etu, osallisuus, leikki ja lepo ovat lähtökohta (YK:n lapsen oikeuksien sopimus, Vasu 2022).</li>
+        <li><b>Ei syyllistämistä:</b> suositukset ovat suuntaviivoja, eivät mittareita vanhemmuudelle.</li>
+      </ul>
+      <p class="src">Perheenapuri on itsenäinen apuväline, ei viranomaisen virallinen työkalu. Leikkien kuvaukset, kotivinkit, lorut ja tilannekorttien sanamuodot ovat sovelluksen omia; niiden periaatteet perustuvat oheisiin lähteisiin.</p>
+    </div>
+    <div class="card">
+      <h3>Avoimet lähteet</h3>
+      <ol class="srclist" id="srcList"></ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">Perheenapuri · versio 1.0 · joulukuu 2026 · Hoitajanapurin sisarsovellus · Ei tallenna oletuksena eikä lähetä tietoja · Lähteet tarkistettu 17.12.2026 · Itsenäinen apuväline, ei Seinäjoen kaupungin tai hyvinvointialueen virallinen sovellus</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button id="toastClose" aria-label="Sulje ilmoitus">Sulje</button></div>
+
+<script>
+'use strict';
+(function(){
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
+
+/* ---------- Yhteinen tietopohja Hoitajanapurin kanssa ---------- */
+const ALUEET = {
+  KRM:{nimi:'Kielten rikas maailma', lyh:'Kieli', cls:'a-krm'},
+  IMM:{nimi:'Ilmaisun monet muodot', lyh:'Ilmaisu', cls:'a-imm'},
+  MMY:{nimi:'Minä ja meidän yhteisömme', lyh:'Yhteisö', cls:'a-mmy'},
+  TTY:{nimi:'Tutkin ja toimin ympäristössäni', lyh:'Tutkiminen', cls:'a-tty'},
+  KLK:{nimi:'Kasvan, liikun ja kehityn', lyh:'Liikkuminen', cls:'a-klk'}
+};
+/* Ikäkoodit 1–3 ovat samat kuin Hoitajanapurissa; 0 = vauva on Perheenapurin lisäys. */
+const IKA = {0:'0–1 v', 1:'1–3 v', 2:'3–5 v', 3:'5–6 v ja eskari'};
+const IKA_BTN = [[0,'Vauva'],[1,'1–3 v'],[2,'3–5 v'],[3,'5–6 v']];
+const SAA = {pouta:'Poutaa', sade:'Sadetta', pakkanen:'Pakkasta', lumi:'Lunta', helle:'Helle'};
+const LIIKE = ['rauhallinen','kevyt liike','reipas liike'];
+
+/* Hoitajanapurin leikkipankki pysyvin ID:in (A001–A060, Hoitajanapuri 1.2:n järjestys) */
+const HN_A = [
+ {"id":"A001","n":"Sadutushetki","k":"Lapsi kertoo oman tarinansa, aikuinen kirjaa sen sanasta sanaan ja lukee lopuksi ääneen. Kertoja saa vielä muuttaa tarinaa. Sadut säilytetään päiväkodissa, ei tekoälyssä.","ika":[2,3],"p":"sisa","s":null,"a":"KRM","min":15,"l":0,"t":"Paperi ja kynä","o":"Kertoja päättää tarinan – aikuinen ei korjaa eikä johdattele.","sl":["tuokio","rauhoittuminen"]},
+ {"id":"A002","n":"Riimiralli","k":"Keksitään yhdessä riimipareja: kala–pala–sala. Hassutkin keksityt sanat käyvät.","ika":[2,3],"p":"sisa","s":null,"a":"KRM","min":10,"l":0,"t":"Ei tarvikkeita","o":"Lapset keksivät vuorollaan seuraavan riimin.","sl":["piiri","tuokio"]},
+ {"id":"A003","n":"Kuvakorttitarina","k":"Nostetaan pussista kolme kuvakorttia ja rakennetaan niistä yhteinen tarina lause kerrallaan.","ika":[2,3],"p":"sisa","s":null,"a":"KRM","min":15,"l":0,"t":"Kuvakortteja ja kangaspussi","o":"Jokainen lisää tarinaan yhden lauseen – tai eleen.","sl":["tuokio","leikki"]},
+ {"id":"A004","n":"Lorupiiri liikkeillä","k":"Lausutaan lyhyt loru ja keksitään sen sanoille liikkeet. Toistetaan hitaasti ja nopeasti.","ika":[1,2],"p":"sisa","s":null,"a":"KRM","min":10,"l":1,"t":"Ei tarvikkeita","o":"Lapset keksivät liikkeet sanoille.","sl":["piiri"]},
+ {"id":"A005","n":"Kuvakirjan sanaleikki","k":"Katsotaan kuvakirjaa yhdessä: osoitetaan asioita, sanotaan niiden nimet ja matkitaan eläinten ääniä.","ika":[1,2],"p":"sisa","s":null,"a":"KRM","min":10,"l":0,"t":"Kuvakirja","o":"Lapsi saa osoittaa ja valita seuraavan sivun.","sl":["tuokio","rauhoittuminen"]},
+ {"id":"A006","n":"Lasten valitsema lukuhetki","k":"Lapset äänestävät kahdesta kirjasta. Luetaan ja pysähdytään välillä kysymään: mitä luulet tapahtuvan seuraavaksi?","ika":[1,2,3],"p":"sisa","s":null,"a":"KRM","min":15,"l":0,"t":"Kaksi kuvakirjaa","o":"Lapset valitsevat kirjan äänestämällä.","sl":["rauhoittuminen","lopetus"]},
+ {"id":"A007","n":"Äänne-etsivät","k":"Etsitään pihalta asioita, joiden nimi alkaa sovitulla äänteellä: K niin kuin kivi, käpy ja keinu.","ika":[3],"p":"ulko","s":null,"a":"KRM","min":15,"l":1,"t":"Ei tarvikkeita","o":"Lapset valitsevat seuraavan äänteen.","sl":["ulko"]},
+ {"id":"A008","n":"Pehmoteatteri","k":"Pehmolelut esittävät pienen pulmatilanteen, esimerkiksi lelu katoaa. Lapset neuvovat hahmoja ratkaisemaan sen.","ika":[1,2,3],"p":"sisa","s":null,"a":"MMY","min":15,"l":0,"t":"2–3 pehmolelua","o":"Lapset keksivät ratkaisun ja voivat jatkaa näytelmää.","sl":["tuokio","piiri"]},
+ {"id":"A009","n":"Kehorytmit","k":"Taputetaan, tömistetään ja napsautetaan rytmejä. Aikuinen aloittaa, sitten lapset johtavat vuorotellen.","ika":[1,2,3],"p":"sisa","s":null,"a":"IMM","min":10,"l":1,"t":"Ei tarvikkeita","o":"Jokainen saa halutessaan olla rytmin johtaja.","sl":["piiri","tuokio"]},
+ {"id":"A010","n":"Soitinmetsä","k":"Tehdään rytmisoittimilla metsän äänet: tuuli, sade, karhun askeleet ja linnut. Lopuksi soitetaan koko metsä yhdessä.","ika":[1,2,3],"p":"sisa","s":null,"a":"IMM","min":15,"l":0,"t":"Rytmisoittimia","o":"Lapset valitsevat, minkä äänen kukin soittaa.","sl":["tuokio","piiri"]},
+ {"id":"A011","n":"Musiikkimaalaus","k":"Maalataan sitä, miltä musiikki tuntuu. Vaihdetaan kappaletta kesken ja katsotaan, muuttuuko kuva.","ika":[2,3],"p":"sisa","s":null,"a":"IMM","min":20,"l":0,"t":"Vesivärit, paperia, rauhallista ja reipasta musiikkia","o":"Lapset valitsevat värit ja kertovat halutessaan kuvastaan.","sl":["tuokio","leikki"]},
+ {"id":"A012","n":"Luonnontaide","k":"Tehdään pihalle kuvia ja kuvioita kävyistä, kivistä, lehdistä tai lumesta.","ika":[1,2,3],"p":"ulko","s":["pouta","lumi","pakkanen"],"a":"IMM","min":20,"l":1,"t":"Pihan luonnonmateriaalit","o":"Lapset päättävät, mitä kuvaan tulee.","sl":["ulko"]},
+ {"id":"A013","n":"Varjoteatteri","k":"Taskulamppu ja vaalea seinä: tehdään käsillä eläinvarjoja ja keksitään niille äänet ja tarina.","ika":[2,3],"p":"sisa","s":null,"a":"IMM","min":15,"l":0,"t":"Taskulamppu","o":"Lapset keksivät hahmot ja tarinan.","sl":["tuokio","rauhoittuminen"]},
+ {"id":"A014","n":"Kierrätysrakentelu","k":"Rakennetaan pahvista, purkeista ja korkeista yhteinen kaupunki, robotti tai eläintarha.","ika":[2,3],"p":"sisa","s":null,"a":"IMM","min":30,"l":0,"t":"Pahvia, purkkeja, teippiä, liimaa","o":"Lapset päättävät, mitä rakennetaan.","sl":["leikki","tuokio"]},
+ {"id":"A015","n":"Roolileikki: kauppa tai eläinlääkäri","k":"Rakennetaan leikkipaikka ja varustetaan se. Aikuinen tulee mukaan asiakkaaksi ja rikastaa leikkiä kysymyksillä.","ika":[2,3],"p":"sisa","s":null,"a":"IMM","min":30,"l":0,"t":"Laatikoita, leikkirahaa, pehmoleluja, lappuja","o":"Lapset jakavat roolit ja keksivät leikin kulun.","sl":["leikki"]},
+ {"id":"A016","n":"Laulupiiri toiveista","k":"Lauletaan lasten toivomia lauluja. Jokainen saa vuorollaan valita laulun tai liikkeen siihen.","ika":[1,2,3],"p":"sisa","s":null,"a":"IMM","min":10,"l":1,"t":"Ei tarvikkeita","o":"Jokainen saa vuorollaan toivoa.","sl":["piiri","lopetus"]},
+ {"id":"A017","n":"Tunnekortit piirissä","k":"Katsotaan tunnekasvoja ja kerrotaan, milloin itse on tuntenut niin. Saa myös vain kuunnella.","ika":[2,3],"p":"sisa","s":null,"a":"MMY","min":10,"l":0,"t":"Tunnekortit","o":"Kukaan ei joudu kertomaan – vuoron voi ohittaa.","sl":["piiri"]},
+ {"id":"A018","n":"Kaverikehu","k":"Päivän lopuksi jokainen saa ryhmältä kehun. Aikuinen näyttää mallia ja huolehtii, että jokainen saa.","ika":[2,3],"p":"sisa","s":null,"a":"MMY","min":10,"l":0,"t":"Ei tarvikkeita","o":"Kehun voi antaa myös eleellä tai piirtämällä.","sl":["lopetus"]},
+ {"id":"A019","n":"Ryhmän omat pelisäännöt","k":"Lapset ehdottavat ryhmän tärkeimmät säännöt, ja ne piirretään kuviksi seinälle.","ika":[2,3],"p":"sisa","s":null,"a":"MMY","min":20,"l":0,"t":"Iso paperi, kynät","o":"Säännöt syntyvät lasten ehdotuksista.","sl":["tuokio","piiri"]},
+ {"id":"A020","n":"Lähiretki","k":"Kävellään lähiympäristöön, kuten kirjastoon, puistoon tai torille, ja havainnoidaan, mitä siellä tehdään.","ika":[2,3],"p":"ulko","s":["pouta","lumi","pakkanen"],"a":"MMY","min":45,"l":1,"t":"Heijastinliivit","o":"Lapset äänestävät retkikohteen kahdesta vaihtoehdosta.","sl":["ulko"]},
+ {"id":"A021","n":"Päivän valitsija","k":"Lapset äänestävät kuvakorteilla iltapäivän leikin kahdesta vaihtoehdosta. Äänet lasketaan yhdessä.","ika":[2,3],"p":"sisa","s":null,"a":"MMY","min":5,"l":0,"t":"Kaksi kuvakorttia","o":"Lasten valinta toteutetaan samana päivänä.","sl":["piiri"]},
+ {"id":"A022","n":"Ystäväketju","k":"Leikataan paperista ihmisketju. Jokainen koristaa yhden hahmon, ja ketju ripustetaan seinälle.","ika":[2,3],"p":"sisa","s":null,"a":"MMY","min":20,"l":0,"t":"Paperia, sakset, värit","o":"Jokainen saa koristaa hahmon omalla tavallaan.","sl":["tuokio","leikki"]},
+ {"id":"A023","n":"Päivän paras hetki","k":"Jokainen näyttää peukulla tai kertoo, mikä tänään oli kivaa. Kootaan ryhmän toiveet huomiseen ilman nimiä.","ika":[1,2,3],"p":"sisa","s":null,"a":"MMY","min":10,"l":0,"t":"Ei tarvikkeita","o":"Lasten toiveista valitaan yksi huomiseen.","sl":["lopetus"]},
+ {"id":"A024","n":"Äänten kuuntelu","k":"Suljetaan silmät hetkeksi ja kuunnellaan. Kerrotaan sitten, mitä ääniä kuultiin ja mistä ne tulivat.","ika":[2,3],"p":"molemmat","s":null,"a":"TTY","min":5,"l":0,"t":"Ei tarvikkeita","o":"Lapset kertovat omat havaintonsa.","sl":["rauhoittuminen","piiri"]},
+ {"id":"A025","n":"Pihabingo","k":"Etsitään pihalta kuvakortin asiat: käpy, jotain punaista, linnun ääni, pyöreä kivi.","ika":[2,3],"p":"ulko","s":null,"a":"TTY","min":20,"l":1,"t":"Bingokortit kuvin","o":"Lapset voivat keksiä oman bingokortin.","sl":["ulko"]},
+ {"id":"A026","n":"Jääkokeilu","k":"Jäädytetään vettä eri muotteihin. Tutkitaan, mikä sulaa ensin ulkona ja mikä sisällä – ja miksi.","ika":[2,3],"p":"molemmat","s":["pakkanen","lumi"],"a":"TTY","min":15,"l":0,"t":"Muotteja, vettä, elintarvikevärejä","o":"Lapset arvaavat ensin, mikä sulaa nopeiten.","sl":["tuokio","ulko"]},
+ {"id":"A027","n":"Lätäkkötutkimus","k":"Mitataan lätäkön syvyyttä kepillä ja tutkitaan, mitkä asiat kelluvat ja mitkä uppoavat.","ika":[1,2,3],"p":"ulko","s":["sade"],"a":"TTY","min":20,"l":1,"t":"Keppejä, kaarnaa, kiviä","o":"Lapset arvaavat ennen kokeilua.","sl":["ulko"]},
+ {"id":"A028","n":"Sadetutkijat","k":"Kerätään sadevettä purkkeihin eri paikoissa ja verrataan, mihin kertyi eniten.","ika":[2,3],"p":"ulko","s":["sade"],"a":"TTY","min":15,"l":1,"t":"Purkkeja","o":"Lapset valitsevat keräyspaikat.","sl":["ulko"]},
+ {"id":"A029","n":"Varjojen jäljitys","k":"Piirretään liidulla kaverin varjon ääriviivat aamulla ja iltapäivällä. Miksi varjo muuttui?","ika":[3],"p":"ulko","s":["pouta","helle"],"a":"TTY","min":15,"l":1,"t":"Katuliidut","o":"Lapset keksivät selityksiä ennen kuin aikuinen kertoo.","sl":["ulko"]},
+ {"id":"A030","n":"Lajittelupeli","k":"Lajitellaan esineitä koon, värin tai muodon mukaan. Lopuksi lapset keksivät oman lajittelusäännön.","ika":[1,2,3],"p":"sisa","s":null,"a":"TTY","min":15,"l":0,"t":"Isoja nappeja, palikoita, käpyjä","o":"Lapset keksivät oman säännön.","sl":["tuokio","leikki"]},
+ {"id":"A031","n":"Ikkunalaudan kasvimaa","k":"Kylvetään herneitä tai krassia ja seurataan kasvua joka viikko. Piirretään muutokset kasvukirjaan.","ika":[2,3],"p":"sisa","s":null,"a":"TTY","min":20,"l":0,"t":"Multaa, siemeniä, purkkeja","o":"Lapset vuorottelevat kastelijoina.","sl":["tuokio"]},
+ {"id":"A032","n":"Robottileikki","k":"Yksi on robotti, toiset ohjelmoivat sen käskyillä: kaksi askelta eteen, käänny, hyppää. Ohjelmointia ilman laitteita.","ika":[3],"p":"molemmat","s":null,"a":"TTY","min":15,"l":1,"t":"Ei tarvikkeita","o":"Lapset keksivät uusia käskyjä.","sl":["tuokio","ulko","leikki"]},
+ {"id":"A033","n":"Lumilinnan arkkitehdit","k":"Suunnitellaan lumilinna ensin piirtämällä kepillä lumeen ja rakennetaan se yhdessä.","ika":[2,3],"p":"ulko","s":["lumi"],"a":"TTY","min":30,"l":2,"t":"Lapiot, ämpärit","o":"Lapset suunnittelevat linnan itse.","sl":["ulko"]},
+ {"id":"A034","n":"Numeroetsivät","k":"Etsitään lähiympäristöstä numeroita: talojen numerot, kyltit ja aikataulut.","ika":[3],"p":"ulko","s":null,"a":"TTY","min":15,"l":1,"t":"Ei tarvikkeita","o":"Lapset valitsevat, mitä numeroa etsitään.","sl":["ulko"]},
+ {"id":"A035","n":"Vesimaalaus varjossa","k":"Siveltimet ja vesiämpäri: maalataan vedellä seiniä ja asfalttia ja seurataan, miten kuva haihtuu. Helteellä huolehditaan varjosta ja juomisesta.","ika":[1,2,3],"p":"ulko","s":["helle","pouta"],"a":"TTY","min":20,"l":1,"t":"Siveltimiä, ämpäri vettä","o":"Lapset valitsevat, mitä maalaavat.","sl":["ulko"]},
+ {"id":"A036","n":"Aarrekori","k":"Kori turvallisia luonnon- ja arkiesineitä, kuten isoja käpyjä, puulusikoita ja kangaspaloja, tutkittavaksi aistien avulla.","ika":[1],"p":"sisa","s":null,"a":"TTY","min":15,"l":0,"t":"Kori ja isoja, turvallisia esineitä – ei pieniä osia","o":"Lapsi saa tutkia omaan tahtiinsa.","sl":["tuokio","leikki"]},
+ {"id":"A037","n":"Kurkistusleikki","k":"Lelu piilotetaan liinan alle ja etsitään yhdessä. Sitten vaihdetaan rooleja: lapsi piilottaa.","ika":[1],"p":"sisa","s":null,"a":"TTY","min":10,"l":0,"t":"Liina ja lelu","o":"Lapsi saa piilottaa itse.","sl":["piiri","leikki"]},
+ {"id":"A038","n":"Rakentelupöytä","k":"Palikat, rakennussarjat ja junarata: rakennetaan yhdessä ja jutellaan, mitä syntyy.","ika":[1,2,3],"p":"sisa","s":null,"a":"TTY","min":30,"l":0,"t":"Palikoita, junarata","o":"Lapset valitsevat rakennuskohteen.","sl":["leikki"]},
+ {"id":"A039","n":"Patsasleikki","k":"Musiikki soi ja tanssitaan. Kun musiikki loppuu, jähmetytään patsaaksi. Seuraavalla kierroksella patsaat ovat eläimiä.","ika":[1,2,3],"p":"sisa","s":null,"a":"KLK","min":10,"l":2,"t":"Musiikki","o":"Lapset keksivät seuraavan patsasteeman.","sl":["piiri","leikki","tuokio"]},
+ {"id":"A040","n":"Eläinjumppa","k":"Liikutaan kuin karhu, sammakko, kurki ja käärme. Lopuksi rauhoitutaan kuin nukkuva kissa.","ika":[1,2,3],"p":"sisa","s":null,"a":"KLK","min":10,"l":2,"t":"Ei tarvikkeita","o":"Lapset ehdottavat seuraavan eläimen.","sl":["piiri","tuokio","leikki"]},
+ {"id":"A041","n":"Seikkailurata","k":"Rakennetaan rata patjoista, penkeistä ja tunneleista. Jokaisella kierroksella lapset lisäävät uuden esteen.","ika":[1,2,3],"p":"sisa","s":null,"a":"KLK","min":20,"l":2,"t":"Patjoja, penkkejä, tunneli","o":"Lapset suunnittelevat uudet esteet.","sl":["tuokio","leikki"]},
+ {"id":"A042","n":"Satujooga","k":"Kuljetaan tarinan mukana jooga-asennoissa: olen puu, kissa venyttelee, vuori seisoo vakaana.","ika":[2,3],"p":"sisa","s":null,"a":"KLK","min":15,"l":1,"t":"Alustat","o":"Lapset keksivät tarinaan uuden asennon.","sl":["rauhoittuminen","tuokio"]},
+ {"id":"A043","n":"Pilvimatka-rentoutus","k":"Lapset makaavat, ja aikuinen kertoo hiljaisella äänellä tarinan pilven kyydissä matkaamisesta.","ika":[2,3],"p":"sisa","s":null,"a":"KLK","min":10,"l":0,"t":"Alustat, himmeä valo","o":"Lapsi saa valita, makaako vai istuuko.","sl":["rauhoittuminen"]},
+ {"id":"A044","n":"Aistien ruokahetki","k":"Tutkitaan yhtä kasvista kaikilla aisteilla: miltä se näyttää, tuoksuu, tuntuu ja kuulostaa rouskuessa. Maistaminen on vapaaehtoista.","ika":[1,2,3],"p":"sisa","s":null,"a":"KLK","min":15,"l":0,"t":"Yksi kasvis, lautaset, veitsi aikuiselle","o":"Jokainen kertoo oman aistihavaintonsa – kaikki havainnot ovat oikeita.","sl":["tuokio"]},
+ {"id":"A045","n":"Käsienpesulaulu","k":"Keksitään yhdessä lyhyt laulu, jota lauletaan koko käsienpesun ajan.","ika":[1,2,3],"p":"sisa","s":null,"a":"KLK","min":5,"l":0,"t":"Ei tarvikkeita","o":"Lapset keksivät laulun sanat.","sl":["piiri"]},
+ {"id":"A046","n":"Eläinhippa","k":"Kiinni jäänyt muuttuu eläimeksi. Hänet vapauttaa kaveri, joka matkii samaa eläintä.","ika":[2,3],"p":"ulko","s":null,"a":"KLK","min":15,"l":2,"t":"Ei tarvikkeita","o":"Lapset valitsevat eläimet.","sl":["ulko"]},
+ {"id":"A047","n":"Hai ja kalat","k":"Kalat juoksevat pihan päästä päähän, hai yrittää koskettaa. Kosketettu kala muuttuu merileväksi ja auttaa haita paikaltaan.","ika":[2,3],"p":"ulko","s":null,"a":"KLK","min":15,"l":2,"t":"Ei tarvikkeita","o":"Lapset keksivät uusia sääntöjä.","sl":["ulko"]},
+ {"id":"A048","n":"Pakkashippa","k":"Kiinni jäänyt jähmettyy jääpatsaaksi. Kaveri sulattaa hänet koskettamalla olkapäähän.","ika":[2,3],"p":"ulko","s":["pakkanen","lumi","pouta"],"a":"KLK","min":15,"l":2,"t":"Ei tarvikkeita","o":"Lapset valitsevat hipan vuorotellen.","sl":["ulko"]},
+ {"id":"A049","n":"Pallo parin kanssa","k":"Heitetään ja otetaan kiinni eri kokoisia palloja. Matka pitenee askeleella aina onnistumisen jälkeen.","ika":[2,3],"p":"molemmat","s":["pouta","helle"],"a":"KLK","min":15,"l":1,"t":"Eri kokoisia palloja","o":"Pari valitsee pallon itse.","sl":["ulko","tuokio"]},
+ {"id":"A050","n":"Mäenlasku ja kiipeily","k":"Lasketaan mäkeä ja kiipeillään. Aikuinen on lähellä, kannustaa ja huolehtii turvallisuudesta.","ika":[1,2,3],"p":"ulko","s":["lumi","pakkanen"],"a":"KLK","min":30,"l":2,"t":"Liukurit","o":"Lapset keksivät omia laskutapoja turvallisesti.","sl":["ulko"]},
+ {"id":"A051","n":"Lumienkelit ja lumiukot","k":"Tehdään lumienkeleitä, pyöritetään lumipalloja ja rakennetaan yhdessä lumiukkoperhe.","ika":[1,2,3],"p":"ulko","s":["lumi"],"a":"KLK","min":20,"l":2,"t":"Lapiot","o":"Lapset päättävät lumiukkojen ilmeet.","sl":["ulko"]},
+ {"id":"A052","n":"Talvikisat","k":"Pieniä lajeja: lumipallon heitto ämpäriin, pulkkaveto ja hyppy lumihankeen. Kaikki saavat mitalin.","ika":[2,3],"p":"ulko","s":["lumi","pakkanen"],"a":"KLK","min":30,"l":2,"t":"Pulkkia, ämpäri maaliksi","o":"Lapset keksivät uuden lajin.","sl":["ulko"]},
+ {"id":"A053","n":"Metsäkävely","k":"Kävellään lähimetsään. Pysähdytään kuuntelemaan, koskettamaan puunkuorta ja etsimään eläinten jälkiä.","ika":[1,2,3],"p":"ulko","s":["pouta","lumi","pakkanen","helle"],"a":"KLK","min":45,"l":1,"t":"Heijastinliivit, ensiapulaukku","o":"Lapset valitsevat, minkä polun kautta palataan.","sl":["ulko"]},
+ {"id":"A054","n":"Hyppyruudut","k":"Piirretään liidulla hyppyruudukko asfalttiin. Hypitään yhdellä ja kahdella jalalla, eteen ja taakse.","ika":[2,3],"p":"ulko","s":["pouta","helle"],"a":"KLK","min":15,"l":2,"t":"Katuliidut","o":"Lapset suunnittelevat oman ruudukon.","sl":["ulko"]},
+ {"id":"A055","n":"Kurahyppely","k":"Kuravaatteet päälle ja hypitään lätäköissä. Kuka saa suurimman roiskeen? Entä pienimmän?","ika":[1,2,3],"p":"ulko","s":["sade"],"a":"KLK","min":15,"l":2,"t":"Kuravaatteet","o":"Lapset keksivät uusia hyppytapoja.","sl":["ulko"]},
+ {"id":"A056","n":"Tanelinlammen rantaretki","k":"Kävellään Tanelinlammelle (linnuntietä noin 200 metriä). Tutkitaan rantaa, kuunnellaan lintuja ja etsitään vuodenajan merkkejä. Aikuinen on aina lasten ja veden välissä, eikä jäälle mennä.","ika":[1,2,3],"p":"ulko","s":["pouta","lumi","pakkanen","helle"],"a":"TTY","min":45,"l":1,"t":"Heijastinliivit, ensiapulaukku, luuppi","o":"Lapset valitsevat, mitä tutkitaan: lintuja, kasveja vai jälkiä.","sl":["ulko"],"tr":1},
+ {"id":"A057","n":"Tanelinlammen leikkipaikka","k":"Retki Tanelinlammen leikkipaikalle (Lampitie 6). Uusi paikka innostaa liikkumaan ja kokeilemaan uusia telineitä.","ika":[1,2,3],"p":"ulko","s":null,"a":"KLK","min":45,"l":2,"t":"Heijastinliivit, ensiapulaukku","o":"Lapset keksivät leikkipaikalle oman seikkailuradan.","sl":["ulko"],"tr":1},
+ {"id":"A058","n":"Lähileikkipuistokierros","k":"Valitaan yksi lähialueen leikkipuisto Aluekartan listasta ja kävellään sinne. Matkalla bongataan liikennemerkkejä ja vuodenajan merkkejä.","ika":[2,3],"p":"ulko","s":["pouta","lumi","pakkanen","helle"],"a":"MMY","min":60,"l":1,"t":"Heijastinliivit, ensiapulaukku","o":"Lapset äänestävät, mihin puistoon mennään.","sl":["ulko"],"tr":1},
+ {"id":"A059","n":"Kotapäivä metsässä","k":"Metsäkodalla syödään eväät, kuunnellaan metsää ja leikitään metsäleikkejä. Tulenteosta vastaa aikuinen päiväkodin ohjeiden mukaan.","ika":[3],"p":"ulko","s":["pouta","lumi","pakkanen"],"a":"TTY","min":90,"l":1,"t":"Eväät, istuinalustat, ensiapulaukku","o":"Eskarilaiset suunnittelevat kotapäivän ohjelman.","sl":["ulko"],"tr":1},
+ {"id":"A060","n":"Miten Tanelinlampi syntyi?","k":"Kerrotaan, että Tanelinlampi on syntynyt kuoppaan, josta louhittiin kiveä teiden rakentamiseen. Mietitään yhdessä, miten vesi tuli kuoppaan, ja piirretään lampi ennen ja nyt.","ika":[2,3],"p":"sisa","s":null,"a":"TTY","min":20,"l":0,"t":"Paperia ja värikyniä","o":"Lapset keksivät omat selityksensä ennen kuin aikuinen kertoo.","sl":["tuokio"],"tr":1}
+];
+/* Perheenapurin kotisovitukset Hoitajanapurin leikkeihin (A001–A060) ja kotileikit (A501–).
+   Tämä tiedosto liitetään build-vaiheessa index.html:ään. */
+const KOTI = {
+ A001:{koti:'Sopii iltasadun tilalle: kirjoita lapsen tarina paperille sanasta sanaan ja lue se ääneen. Paperi jää kotiin – ei puhelimeen eikä tekoälyyn.'},
+ A002:{koti:'Sopii automatkalle, jonoon ja tiskipöydän ääreen – mitään ei tarvita.'},
+ A003:{koti:'Kuvakorttien sijaan voi nostaa pussista kolme lelua tai esinettä.'},
+ A004:{koti:'Loruillaan lattialla tai sylissä; pienimmälle yksi tuttu loru riittää.'},
+ A005:{koti:'Jo vauva nauttii kuvien katselusta sylissä – nimeä, mitä hän katsoo.', ika:[0,1,2]},
+ A006:{koti:'Anna lapsen valita kahdesta kirjasta, ja kysy välillä, mitä hän luulee tapahtuvan seuraavaksi.'},
+ A007:{koti:'Toimii kauppareissulla ja kävelyllä: etsitään asioita, jotka alkavat samalla äänteellä.'},
+ A008:{koti:'Pehmolelut voivat esittää myös kodin pulmia, kuten riidan lelusta – lapsi keksii ratkaisun.'},
+ A009:{koti:'Rytmejä voi taputtaa keittiössä kattiloilla ja puulusikoilla.'},
+ A010:{koti:'Soittimiksi käyvät riisipurkki, kattilankansi ja paperin rapistelu.'},
+ A011:{koti:'Suojaa pöytä sanomalehdellä; vesivärien sijaan käyvät myös vahaliidut.'},
+ A012:{koti:'Kerätkää aineksia kävelyllä ja tehkää kuva kotipihalle tai parvekkeelle.'},
+ A013:{koti:'Iltaisin pimeässä huoneessa – rauhoittava hetki ennen iltasatua.'},
+ A014:{koti:'Kerää viikon pahvit ja purkit omaan laatikkoon odottamaan rakentelua.'},
+ A015:{koti:'Kotikauppaan käyvät oikeat tyhjät pakkaukset. Aikuinen voi olla asiakas, joka ei osaa päättää.'},
+ A016:{koti:'Laulakaa vuorotellen toivelauluja vaikka autossa tai iltatoimien aikana.'},
+ A017:{koti:'Piirtäkää omat tunnekasvot. Kerro ensin itse, milloin olit iloinen tai harmissasi.'},
+ A018:{koti:'Iltakehu: jokainen perheenjäsen antaa ja saa yhden kehun päivän päätteeksi.'},
+ A019:{koti:'Perheen 3–4 tärkeintä sääntöä piirroksina jääkaapin oveen – lapsen ehdotukset mukaan.'},
+ A020:{koti:'Perheen lähiretki kirjastoon, torille tai puistoon – lapsi valitsee kohteen kahdesta.'},
+ A021:{koti:'Lapsi valitsee illan leikin kahdesta vaihtoehdosta, ja valinta toteutetaan.'},
+ A022:{koti:'Ketjusta tulee perheketju: jokainen hahmo on joku lapselle tärkeä ihminen.'},
+ A023:{koti:'Iltapalalla tai iltasadun jälkeen: mikä oli tänään kivaa? Kerro ensin omasi.'},
+ A024:{koti:'Toimii sängyssä ennen nukahtamista: mitä ääniä talossa kuuluu?'},
+ A025:{koti:'Piirrä bingoruudukko paperille lenkkiä varten; pienelle riittää kolme ruutua.'},
+ A026:{koti:'Pakkasella parvekkeelle tai pihalle – jääpalat voi värjätä mehulla.'},
+ A027:{koti:'Kuravaatteet päälle ja kotipihan lätäköt tutkittaviksi.'},
+ A028:{koti:'Purkki pihalle – katsotaan illalla, paljonko satoi.'},
+ A029:{koti:'Aurinkoisena viikonloppuna: piirrä varjo aamulla ja iltapäivällä samassa paikassa.'},
+ A030:{koti:'Pyykit, lusikat ja lelut lajitellaan – arjen askareesta tulee peli.'},
+ A031:{koti:'Krassi tai herne kasvaa kotonakin nopeasti, ja lapsi saa olla kastelija.'},
+ A032:{koti:'Aikuinen on robotti, ja lapsi ohjaa hänet keittiöstä olohuoneeseen.'},
+ A033:{koti:'Kotipihalla pienempikin linna riittää: suunnitelkaa ensin kepillä lumeen.'},
+ A034:{koti:'Talojen ja bussien numerot sekä hintalaput kauppareissulla.'},
+ A035:{koti:'Kotipihan seinät ja portaat ovat hyvä kangas. Helteellä muista varjo ja juomavesi.'},
+ A036:{koti:'Aarrekoriin käyvät esimerkiksi puulusikka, iso käpy ja kangaspala.', ika:[0,1], tv:'Vain isoja esineitä, jotka eivät mahdu kokonaan suuhun. Aikuinen on aina vieressä.'},
+ A037:{koti:'Sopii jo vauvalle: kasvot liinan taakse ja esiin – kukkuu!', ika:[0,1]},
+ A038:{koti:'Lattia käy rakentelupöydäksi. Rakennelman voi jättää seisomaan seuraavaan päivään.'},
+ A039:{koti:'Olohuoneen disko: musiikki soi, ja kun se pysähtyy, jähmetytään.'},
+ A040:{koti:'Hyvä aamuherättely tai sadepäivän liikuntahetki pienessäkin tilassa.'},
+ A041:{koti:'Tyynyistä ja peitoista rata lattialle – ei korkeita paikkoja.'},
+ A042:{koti:'Rauhoittaa iltaa: muutama asento ennen iltapesua.'},
+ A043:{koti:'Sama rentoutus kuin Hoitajanapurissa – tuttu tarina rauhoittaa myös nukkumaan mennessä.'},
+ A044:{koti:'Päivällisellä tutkitaan yksi kasvis kaikilla aisteilla. Maistaminen on vapaaehtoista.'},
+ A045:{koti:'Kun laulu on sama kotona ja päiväkodissa, se auttaa muistamaan, kauanko käsiä pestään.'},
+ A046:{koti:'Toimii pienelläkin porukalla – vaikka aikuinen ja yksi lapsi.'},
+ A047:{koti:'Perheen kesken puistossa: aikuinen on hai, joka on yllättävän hidas.'},
+ A048:{koti:'Kotipihalla tai puistossa. Pakkasella liikkuen pysyy lämpimänä.'},
+ A049:{koti:'Aikuinen ja lapsi parina – pehmeä pallo käy sisälläkin.'},
+ A050:{koti:'Valitkaa mäki, jonka alla ei ole tietä.'},
+ A051:{koti:'Lumiukkoperhe kotipihalle – kenen näköinen siitä tulee?'},
+ A052:{koti:'Perheen omat talvikisat pihalla: kaikki saavat mitalin, myös aikuinen.'},
+ A053:{koti:'Perheen metsäkävely lähimetsään; lapsi valitsee paluupolun.'},
+ A054:{koti:'Liidulla kotipihan asfalttiin tai maalarinteipillä lattiaan sisällä.'},
+ A055:{koti:'Märkä päivä on parhaita hyppypäiviä.'},
+ A056:{koti:'Perheen kanssa sama sääntö kuin Hoitajanapurin retkiohjeessa: aikuinen on lapsen ja veden välissä.', tv:'Talvella jäälle ei mennä – Tanelinlammella on avanto.'},
+ A057:{koti:'Lampitie 6. Jos paikka on lapselle tuttu päiväkodin retkiltä, hän voi esitellä sinulle telineet.'},
+ A058:{koti:'Valitkaa puisto Lähiretket-osion listasta; lapsi äänestää kahdesta vaihtoehdosta.'},
+ A059:{koti:'Kodalla käy päiväkodin eskariryhmä. Kotona saman tunnelman saa eväsretkestä lähimetsään. Tulta tehdään vain sallituilla paikoilla.'},
+ A060:{koti:'Kävelkää lammelle ja piirtäkää kotona: miltä lampi näytti ennen ja miltä nyt?'}
+};
+
+/* Kotileikit: vain Perheenapurissa. ID-alue A501–A999, jotta Hoitajanapurin uudet leikit (A061–A499) eivät törmää. */
+const KOTILEIKIT = [
+ {id:'A501', n:'Masuaika lattialla', k:'Vauva vatsallaan hereillä ollessa kovahkolla alustalla, aikuinen lattialla kasvotusten. Aloitetaan lyhyillä hetkillä, vaikka aikuisen sylissä.', ika:[0], p:'sisa', s:null, a:'KLK', min:5, l:1, t:'Huopa lattialle', o:'Vauva näyttää, milloin riittää – lopetetaan ennen kuin itku tulee.', tv:'Vain hereillä ja aikuisen valvonnassa. Nukkumaan vauva laitetaan aina selälleen.'},
+ {id:'A502', n:'Jokellusjuttelu', k:'Vastataan vauvan ääntelyyn, ilmeisiin ja eleisiin: odotetaan, matkitaan ja vastataan. Vuorottelusta syntyy vauvan ensimmäinen keskustelu.', ika:[0,1], p:'sisa', s:null, a:'KRM', min:5, l:0, t:'Ei tarvikkeita', o:'Vauva aloittaa – aikuinen seuraa.'},
+ {id:'A503', n:'Peilileikki', k:'Katsotaan peiliin yhdessä: missä on nenä, missä varpaat? Tehdään ilmeitä ja matkitaan niitä.', ika:[0,1], p:'sisa', s:null, a:'MMY', min:5, l:0, t:'Rikkoutumaton peili', o:'Vauva saa tutkia peiliä omaan tahtiinsa.'},
+ {id:'A504', n:'Lorut polvella', k:'Keinutellaan polvella tutun lorun tahdissa, ja lopuksi tulee pieni ”pudotus” aikuisen käsien varaan.', ika:[0,1], p:'sisa', s:null, a:'KRM', min:5, l:1, t:'Ei tarvikkeita', o:'Lapsi pyytää lisää eleellä tai äänellä.', tv:'Kevyesti ja pää tuettuna. Vauvaa ei koskaan ravistella.'},
+ {id:'A505', n:'Vaunulenkin havainnot', k:'Kerrotaan lenkillä ääneen, mitä nähdään: lintu, auto, puu tuulessa. Pysähdytään, kun vauva katsoo jotain kiinnostuneena.', ika:[0,1], p:'ulko', s:null, a:'KRM', min:30, l:1, t:'Vaunut tai kantoreppu', o:'Vauva näyttää katseellaan, mitä katsotaan.'},
+ {id:'A506', n:'Kylpyleikit', k:'Ammeessa kaadetaan, kellutetaan ja roiskitaan: mikä kelluu, mikä uppoaa?', ika:[0,1,2], p:'sisa', s:null, a:'TTY', min:15, l:1, t:'Mukeja, siivilä, kelluvia leluja', o:'Lapsi valitsee kylpyleikin lelut.', tv:'Aikuinen on koko ajan käden ulottuvilla.'},
+ {id:'A507', n:'Leivotaan yhdessä', k:'Mitataan, sekoitetaan ja muotoillaan sämpylöitä. Mittaaminen on matematiikkaa, taikina on tutkimista.', ika:[2,3], p:'sisa', s:null, a:'TTY', min:30, l:0, t:'Taikinan ainekset, mitat', o:'Lapsi muotoilee oman leivän omannäköiseksi.', tv:'Uuni ja veitset ovat aikuisen hommia.'},
+ {id:'A508', n:'Kotityöt yhdessä', k:'Pyykkien lajittelu, pöydän kattaminen ja kukkien kastelu – lapsi on arjessa mukana omien taitojensa mukaan.', ika:[1,2,3], p:'sisa', s:null, a:'MMY', min:15, l:1, t:'Arjen tavarat', o:'Lapsi valitsee oman tehtävän kahdesta.'},
+ {id:'A509', n:'Tyynymaja', k:'Rakennetaan maja peitoista ja tuoleista. Majassa voi lukea, kuunnella äänikirjaa tai vain olla.', ika:[1,2,3], p:'sisa', s:null, a:'TTY', min:30, l:1, t:'Peittoja, tuoleja, pyykkipoikia', o:'Lapsi suunnittelee majan ja päättää, kuka sinne saa tulla.'},
+ {id:'A510', n:'Puhallusleikki', k:'Hengitetään kuin puhaltaisi kynttilän sammuksiin tai saippuakuplan: syvään sisään nenästä ja hitaasti ulos suusta. Toistetaan kolme kertaa. Rauhoittumiskeino tunteen laannuttua.', ika:[2,3], p:'molemmat', s:null, a:'KLK', min:5, l:0, t:'Ei tarvikkeita (saippuakuplat halutessa)', o:'Lapsi valitsee, puhalletaanko kynttilää, kuplaa vai höyhentä.'},
+ {id:'A511', n:'Kauppalista kuvina', k:'Piirretään kauppalista kuvina. Kaupassa lapsi etsii tuotteet ja ruksaa ne listasta.', ika:[2,3], p:'molemmat', s:null, a:'KRM', min:30, l:1, t:'Paperi ja kynä', o:'Lapsi saa valita listalle yhden välipalan.'},
+ {id:'A512', n:'Keittiödisko', k:'Lempimusiikki soimaan ja tanssitaan ruoanlaiton tai siivouksen lomassa. Vauva tanssii sylissä.', ika:[0,1,2,3], p:'sisa', s:null, a:'IMM', min:10, l:2, t:'Musiikki', o:'Lapsi valitsee seuraavan kappaleen.'},
+ {id:'A513', n:'Hiekkalaatikon leipomo', k:'Leipomo leikkipuiston hiekkalaatikolle: kakkuja, pullia ja piirakoita. Aikuinen tulee tilaamaan.', ika:[1,2], p:'ulko', s:['pouta','helle'], a:'IMM', min:20, l:1, t:'Ämpäri, lapio, muotteja', o:'Lapsi päättää, mitä leipomossa myydään.'}
+];
+
+const ACTS = HN_A.map(x => {
+  const k = KOTI[x.id] || {};
+  return Object.assign({}, x, {ika: k.ika || x.ika, koti: k.koti || '', tv: k.tv || '', shared: true});
+}).concat(KOTILEIKIT.map(x => Object.assign({}, x, {shared: false})));
+const ACT_BY_ID = Object.fromEntries(ACTS.map(x => [x.id, x]));
+
+/* Yhteinen teemalista (Kotiin-koodi v1). Tunnisteita ei koskaan vaihdeta eikä käytetä uudelleen. */
+const TEEMAT = {
+ T01:'Talvi luonnossa', T02:'Kevät herää', T03:'Kesä ja vesi', T04:'Syksyn aarteet',
+ T05:'Tunteet', T06:'Kaveritaidot', T07:'Liikkuva keho', T08:'Eläimet',
+ T09:'Sää ja vuodenajat', T10:'Sadut ja tarinat', T11:'Musiikki ja rytmi', T12:'Ruoka ja aistit',
+ T13:'Lähiympäristö ja liikenne', T14:'Rakentelu ja tutkiminen', T15:'Tanelinlampi', T16:'Juhlat ja perinteet'
+};
+
+/* Siirtymät: 8 ensimmäistä täsmälleen samat kuin Hoitajanapurissa, 3 viimeistä kotiin lisättyjä. */
+const TRANS = [
+ {k:'ulos', e:'🧥', l:'Ulos', r:'Pipo päähän, kengät jalkaan – pihaleikit kohta alkaa!'},
+ {k:'syo', e:'🍽️', l:'Syömään', r:'Kädet puhtaat, istutaan – ruokahetki aloitetaan!'},
+ {k:'pesu', e:'🧼', l:'Käsienpesu', r:'Vettä, vaahtoa, huuhtele – kädet puhtaat, kuivaile!'},
+ {k:'lepo', e:'😴', l:'Lepo', r:'Peitto päälle, tyyny alle – hiljainen hetki kaikille.'},
+ {k:'siivous', e:'🧸', l:'Siivous', r:'Lelut kotiin yksi kerrallaan – kohta valmiina ollaan!'},
+ {k:'piiri', e:'⭕', l:'Piiri', r:'Piiriin tullaan, istutaan – kaveria katsotaan.'},
+ {k:'liikunta', e:'🤸', l:'Liikunta', r:'Hypi, juokse, venyttele – keho kiittää, liikuttele!'},
+ {k:'kotiin', e:'🏠', l:'Kotiin', r:'Reppu selkään, heippa vaan – huomenna taas tavataan!'},
+ {k:'hampaat', e:'🦷', l:'Hampaat', r:'Ylös, alas, ympäri vaan – hampaat puhtaiksi harjataan!', home:true},
+ {k:'satu', e:'📖', l:'Iltasatu', r:'Kirja syliin, valot himmeälle – satu vie meidät unten maille.', home:true},
+ {k:'matkaan', e:'🚗', l:'Matkaan', r:'Takki päälle, kengät jalkaan – kohta matka meillä alkaa!', home:true}
+];
+
+/* ---------- Kodin sisältö ---------- */
+const STEPS = {
+ aamu:[
+  {id:'herays', e:'☀️', l:'Herätys'},
+  {id:'vessa', e:'🚽', l:'Vessa tai vaippa'},
+  {id:'pukeminen', e:'👕', l:'Pukeminen'},
+  {id:'aamupala', e:'🥣', l:'Aamupala'},
+  {id:'hampaat', e:'🦷', l:'Hampaat'},
+  {id:'ulkovaatteet', e:'🧥', l:'Ulkovaatteet'},
+  {id:'lahto', e:'🎒', l:'Lähtö'},
+  {id:'heippa', e:'👋', l:'Heippa päiväkodissa'}
+ ],
+ ilta:[
+  {id:'iltapala', e:'🍎', l:'Iltapala'},
+  {id:'lelut', e:'🧸', l:'Lelut paikoilleen'},
+  {id:'pesu', e:'🛁', l:'Pesu tai kylpy'},
+  {id:'hampaat', e:'🦷', l:'Hampaat'},
+  {id:'yopuku', e:'🌙', l:'Yöpuku'},
+  {id:'vessa', e:'🚽', l:'Vessa tai vaippa'},
+  {id:'satu', e:'📖', l:'Iltasatu'},
+  {id:'halaus', e:'🤗', l:'Halaus ja hyvää yötä'}
+ ]
+};
+const R_NAME = {aamu:'Aamun kortti', ilta:'Illan kortti'};
+
+const TIPS = [
+ {q:'Alle kouluikäinen tarvitsee päivittäin vähintään kolme tuntia liikkumista, josta vähintään tunti reipasta. Pihaleikit ja kävelyt lasketaan mukaan.', s:'OKM 2016: Varhaisvuosien fyysisen aktiivisuuden suositukset'},
+ {q:'Ulkoilu kuuluu jokaisen lapsen jokaiseen päivään – ja sisälläkin voi liikkua.', s:'OKM 2016: Varhaisvuosien fyysisen aktiivisuuden suositukset'},
+ {q:'Alle 2-vuotiaille ei suositella ruutuaikaa. Perheen yhteiset videopuhelut ja valokuvien katselu ovat poikkeuksia.', s:'THL ja Opetushallitus 2026: Digitaalisten laitteiden vapaa-ajan käytön suositukset 0–13-vuotiaille'},
+ {q:'Ruutujen katsominen kannattaa lopettaa viimeistään tuntia ennen nukkumaanmenoa.', s:'THL ja Opetushallitus 2026: digisuositukset 0–13-vuotiaille'},
+ {q:'Digilaitteita ei käytetä lapsen rauhoittamiseen. Syli, tuttu loru tai puhallusleikki toimivat paremmin.', s:'THL ja Opetushallitus 2026 (digilaitteet); keinot: Perheenapuri'},
+ {q:'Pieni lapsi ei vielä pysty säätelemään vahvoja tunteita yksin. Rauhallinen aikuinen lähellä auttaa tunnetta laantumaan.', s:'Koivuniemi ym. 2021 (JECER); Kesäläinen, Helsingin yliopisto'},
+ {q:'Yhteiset ateriat, kannustava ruokapuhe ja lapsen mukaan ottaminen ruokapuuhiin vahvistavat myönteistä suhdetta ruokaan.', s:'VRN ja THL 2026: Syödään yhdessä – ruokasuositukset lapsiperheille'},
+ {q:'Aikuinen päättää, mitä tarjotaan. Lapsi päättää melko pitkälle, kuinka paljon jaksaa syödä.', s:'Helsingin kaupunki: Leikki-ikäisen ruokaopas'},
+ {q:'Leikki-ikäinen tarvitsee unta noin 10–13 tuntia vuorokaudessa, josta yöunta on yleensä noin 10 tuntia.', s:'Helsingin kaupunki: Pienen lapsen uni'},
+ {q:'Tutut iltarutiinit voi aloittaa jo vastasyntyneelle, ja niitä voi tehdä kuka tahansa lapselle tärkeä aikuinen.', s:'Helsingin kaupunki: Vauvan uni'},
+ {q:'Itku on vauvan tapa viestiä. Vauva ei itke kiusatakseen.', s:'Helsingin kaupunki: Vauvan itku'},
+ {q:'Sadutuksessa lapsi kertoo, aikuinen kirjaa sanasta sanaan ja lukee lopuksi ääneen. Kertoja päättää tarinasta.', s:'Karlsson: Sadutus – avain osallistavaan toimintakulttuuriin'},
+ {q:'Lapsen vasu laaditaan yhdessä huoltajan kanssa, ja lapsen oma mielipide selvitetään.', s:'Varhaiskasvatuslaki 540/2018, 23 §'},
+ {q:'Kuvat kommunikoinnin tukena ovat yksi Vasun mainitsemista keinoista. Sama kuvajärjestys kotona ja päiväkodissa tekee arjesta ennustettavaa.', s:'Opetushallitus: Vasu 2022 (kuvat); ehdotus kodin käytöstä: Perheenapuri'}
+];
+
+const CALM = [
+ 'Mene lähelle ja lapsen tasolle.',
+ 'Sanoita tunne lyhyesti: ”Sinua harmittaa.”',
+ 'Vähennä sanoja, ääntä ja ärsykkeitä.',
+ 'Kun tunne laantuu, tarjoa valinta: ”Syliin vai viereen?”',
+ 'Palaa tilanteeseen myöhemmin rauhassa.'
+];
+const CALM_ACTS = ['A510','A043','A042','A024'];
+
+const SITS = [
+ {em:'🌋', t:'Kiukku ja vahvat tunteet', s:'Kun tunne vie mukanaan',
+  need:'Rauhallisen aikuisen, joka auttaa tunnetta laantumaan. Pieni lapsi ei vielä pysty säätelemään vahvoja tunteita yksin.',
+  try:['Mene lapsen tasolle ja pysy lähellä.','Sanoita tunne lyhyesti: ”Sinua harmittaa, kun leikki loppui.”','Vähennä sanoja, ääntä ja ärsykkeitä.','Kun tunne laantuu, tarjoa valinta: ”Haluatko syliin vai viereen?”','Palaa tilanteeseen myöhemmin rauhassa.'],
+  avoid:['Pitkiä selityksiä kesken kiukun.','Uhkailua tai nolaamista.','Lapsen jättämistä yksin vaikean tunteen kanssa.','Digilaitteen antamista rauhoittumiskeinoksi.'],
+  why:'Toiminnanohjauksesta vastaavat aivoalueet ovat vasta kehittymässä, joten jokainen lapsi tarvitsee aikuisen kanssasäätelyä.',
+  src:'Koivuniemi ym. 2021 (JECER); Kesäläinen, Helsingin yliopisto; digilaitteet: THL ja Opetushallitus 2026'},
+ {em:'🤝', t:'Sisarus- tai kaveririita', s:'Kun kaksi haluaa samaa',
+  need:'Apua ratkaisun löytämiseen – ei tuomaria.',
+  try:['Pysäytä tilanne turvallisesti.','Anna kummankin kertoa vuorollaan ja toista, mitä kuulit.','Kysy: ”Mitä voisimme tehdä, että molemmat voivat leikkiä?”','Kokeilkaa ratkaisua ja palaa siihen hetken päästä.'],
+  avoid:['Pelkkää syyllisen etsimistä.','Pikaista ”pyydä anteeksi” -kuittausta ennen kuin tilanne on käyty läpi.'],
+  why:'Varhaiskasvatuksen tavoitteena on kehittää lapsen sosioemotionaalisia taitoja ja toimimista vertaisryhmässä – samoja taitoja harjoitellaan kotona.',
+  src:'Opetushallitus: sosioemotionaalisten taitojen tukeminen'},
+ {em:'🥕', t:'Ei maistu', s:'Ruokailu ilman painostusta',
+  need:'Turvallisen ja kiireettömän ruokailun ilman painostusta.',
+  try:['Tarjoa uutta ruokaa pieninä määrinä ja usein.','Syö itse samaa ja kerro aistihavainnoista.','Anna lapsen ottaa itse.','Ota lapsi mukaan ruoanlaittoon ja kattamiseen.','Kiitä rohkeutta ja yrittämistä, älä syödyn määrää.'],
+  avoid:['Pakottamista tai lautasen tyhjentämisen vaatimista.','Ruoan kommentointia ”hyväksi” tai ”pahaksi” lapsen puolesta.'],
+  why:'Aikuinen päättää, mitä tarjotaan; lapsi päättää melko pitkälle, kuinka paljon jaksaa syödä. Yhteiset ateriat ja kannustava ruokapuhe vahvistavat myönteistä suhdetta ruokaan.',
+  src:'Helsingin kaupunki: Leikki-ikäisen ruokaopas; VRN ja THL 2026: Syödään yhdessä'},
+ {em:'🧥', t:'Aamukiire ja pukeminen', s:'Omatoimisuus vie aikaa – ja kannattaa',
+  need:'Aikaa harjoitella itse ja selkeän järjestyksen.',
+  try:['Aamun kuvakortti näkyville – lapsi merkitsee tehdyt vaiheet itse.','Vaatteet valmiiksi illalla.','Anna pieni valinta: ”Ensin pipo vai kaulahuivi?”','Auta vain sen verran kuin tarvitaan.','Siirtymäapurin Ulos-loru rytmittää lähtöä.'],
+  avoid:['Kaiken tekemistä lapsen puolesta kiireen vuoksi.','Vertailua sisaruksiin tai kavereihin.'],
+  why:'Kuvat ovat yksi Vasun mainitsema tapa tukea kommunikointia. Sama kuvajärjestys kotona ja päiväkodissa tekee aamusta ennustettavan.',
+  src:'Opetushallitus: Vasu 2022; Theseus: kuvat siirtymätilanteiden tukena'},
+ {em:'👋', t:'Heippa päiväkodissa', s:'Kun ero on vaikea',
+  need:'Ennustettavan eron ja tiedon siitä, milloin aikuinen palaa.',
+  try:['Sopikaa lyhyt, aina samanlainen heippa – vaikka halaus ja vilkutus ikkunasta.','Kerro päivärytmin avulla, kuka hakee ja milloin: ”välipalan jälkeen”.','Kun heipat on sanottu, lähde rauhallisesti.','Kysy myöhemmin päiväkodin omassa viestikanavassa, miten aamu jatkui.'],
+  avoid:['Ikävän vähättelyä: ”Ei tarvitse itkeä.”','Venyvää, moneen kertaan aloitettua lähtöä.'],
+  why:'Selkeä ja lyhyt tapa sanoa heippa auttaa; vanhemman lähdettyä lapsi rauhoittuu usein nopeasti.',
+  src:'Tampereen yliopiston perheinfo: Varhaiskasvatuksen aloittaminen'},
+ {em:'🏠', t:'Hakeminen ja kotimatka', s:'Pitkän päivän jälkeen',
+  need:'Aikaa siirtyä päiväkodista kotiin ja aikuisen, joka ottaa väsymyksen vastaan.',
+  try:['Ota välipala mukaan hakiessa.','Kysy päivästä myöhemmin, ei heti ovella.','Sanoita: ”Olet tehnyt pitkän päivän.”','Rauhallinen hetki kotona ennen uusia menoja.'],
+  avoid:['Kuulustelua heti eteisessä.','Tiivistä ohjelmaa heti hakemisen jälkeen.'],
+  why:'Pieni lapsi tarvitsee aikuisen apua tunteiden säätelyyn – myös päivän päätteeksi.',
+  src:'Koivuniemi ym. 2021 (JECER); arjen keinot: Perheenapuri'},
+ {em:'🌙', t:'Nukkumaanmeno venyy', s:'Ilta lapsen tarpeiden mukaan',
+  need:'Ennustettavan iltarytmin ja rauhallisen aikuisen.',
+  try:['Samat iltatoimet samassa järjestyksessä – illan kuvakortti auttaa.','Ruudut pois viimeistään tuntia ennen nukkumaanmenoa.','Himmeä valo ja hiljainen ääni.','Iltasatu tai Pilvimatka-rentoutus, joka on myös Hoitajanapurin leikkipankissa.'],
+  avoid:['Uhkailua tai nukkumaanmenoa rangaistuksena.','Riehumista juuri ennen nukkumaanmenoa.'],
+  why:'Leikki-ikäinen tarvitsee unta noin 10–13 tuntia vuorokaudessa. Tutut iltarutiinit auttavat rauhoittumaan.',
+  src:'Helsingin kaupunki: Pienen lapsen uni; THL ja Opetushallitus 2026 (ruudut)'},
+ {em:'📱', t:'Ruutuaika päättyy', s:'Kun lopettaminen harmittaa',
+  need:'Ennakointia ja aikuisen, joka kestää pettymyksen.',
+  try:['Sopikaa etukäteen, mitä katsotaan ja kauanko.','Siirtymäapurin ajastin näyttää, paljonko aikaa on jäljellä.','Sanoita pettymys: ”Harmittaa, kun ohjelma loppui.”','Tarjoa seuraava tekeminen valmiiksi.'],
+  avoid:['Digilaitteen käyttöä lapsen rauhoittamiseen.'],
+  why:'Suositus: alle 2-vuotiaille ei ruutuaikaa, 2–10-vuotiaille enintään tunti päivässä. Digilaitteita ei käytetä lapsen rauhoittamiseen.',
+  src:'THL ja Opetushallitus 2026: digisuositukset 0–13-vuotiaille'},
+ {em:'👶', t:'Vauva itkee eikä rauhoitu', s:'Kun keinot tuntuvat loppuvan',
+  need:'Syliä, läheisyyttä ja aikuisen, joka jaksaa – tai pyytää apua.',
+  try:['Tarkista perusasiat: nälkä, vaippa, liian kuuma tai kylmä.','Syli, silittely, puhe ja rauhallinen liike – kokeile eri keinoja.','Jaa vuoroja kumppanin tai läheisen kanssa.','Jos tuntuu, ettet jaksa: laske vauva selälleen omaan sänkyyn ja ota hetki rauhoittuaksesi.','Jos vauva vaikuttaa sairaalta, soita Päivystysapuun 116 117 – hätätilanteessa 112.'],
+  avoid:['Vauvan ravistelua – se ei rauhoita ja on hengenvaarallista.'],
+  why:'Itku on vauvan tapa viestiä; vauva ei itke kiusatakseen. Neuvolassa voi ottaa puheeksi itkuisuuden ja oman jaksamisen.',
+  src:'Helsingin kaupunki: Vauvan itku; Etelä-Pohjanmaan hyvinvointialue (116 117)'},
+ {em:'🧩', t:'”Kukaan ei leiki mun kanssa”', s:'Kun lapsi kertoo jääneensä ulkopuolelle',
+  need:'Kuulluksi tulemista ja aikuisia, jotka tukevat leikkiin liittymistä.',
+  try:['Kuuntele ja sanoita: ”Se tuntui pahalta.”','Harjoitelkaa liittymisen sanoja leikin avulla: ”Saanko tulla mukaan?”','Kerro havainnostasi päiväkodin henkilökunnalle omassa viestintäkanavassa, jotta lasta voidaan tukea myös päiväkodissa.'],
+  avoid:['Asian ohittamista: ”Kyllä se siitä.”'],
+  why:'Vertaisryhmä ja kokemus yhteisöön kuulumisesta ovat lapsen oppimisen ja osallisuuden kannalta keskeisiä. Lasta tulee suojata kiusaamiselta.',
+  src:'Opetushallitus: sosioemotionaalisten taitojen tukeminen; Varhaiskasvatuslaki 540/2018'}
+];
+
+/* Suositukset. v: 'ok' = tarkistettu viranomaisen/kaupungin julkaisusta, 'chk' = vahvista neuvolasta. */
+const REC = [
+ {k:'liike', em:'🤸', t:'Liikkuminen ja ulkoilu', items:[
+  {ika:[0], txt:'Vauva tarvitsee hereillä ollessaan aikaa vapaasti lattialla. Vatsamakuuta harjoitellaan valvotusti jo vastasyntyneenä, aluksi vaikka aikuisen sylissä.', src:'Helsingin kaupunki: Lapsen liikkuminen ja sensomotorinen kehitys; Vauvan liikkumisen kehitys', v:'ok', act:'A501'},
+  {ika:[0], txt:'Valtakunnallisessa liikkumissuosituksessa ei ole vauvoille erillistä minuuttimäärää.', src:'OKM 2016', v:'ok'},
+  {ika:[1,2,3], txt:'Vähintään 3 tuntia monipuolista liikkumista päivässä, josta vähintään tunti reipasta tai rasittavaa, kuten juoksemista, hyppimistä tai mäenlaskua.', src:'OKM 2016: Varhaisvuosien fyysisen aktiivisuuden suositukset', v:'ok'},
+  {ika:[1,2,3], txt:'Yli tunnin istumisjaksoja vältetään – lyhytkin liiketauko auttaa.', src:'OKM 2016', v:'ok'},
+  {ika:[1,2,3], txt:'Ulkoilu kuuluu jokaiseen päivään. Vanhempia kannustetaan ulkoilemaan lasten kanssa.', src:'OKM 2016', v:'ok'}
+ ]},
+ {k:'uni', em:'🌙', t:'Uni', items:[
+  {ika:[0], txt:'Vastasyntynyt nukkuu keskimäärin noin 16 tuntia vuorokaudessa, mutta vaihtelu on suurta. Vauvalla ei ole vielä selkeää vuorokausirytmiä.', src:'Jyväskylän kaupunki: Uniopas pikkulapsiperheille; Helsingin kaupunki: Vauvan uni', v:'ok'},
+  {ika:[0], txt:'Turvallinen uni: vauva nukutetaan selällään napakalla, tasaisella alustalla omassa sängyssä, samassa huoneessa aikuisen kanssa. Sängyssä ei ole ylimääräisiä pehmikkeitä. Selällään nukuttamista jatketaan 6–12 kuukauden ikään tai kunnes vauva kääntyy itse.', src:'THL: Vauvan turvallinen nukuttaminen – Tiedä ja toimi (2019); Helsingin kaupunki: Vauvan uni', v:'ok'},
+  {ika:[1], txt:'Yksivuotias tarvitsee unta noin 12–13 tuntia vuorokaudessa.', src:'Helsingin kaupunki: Pienen lapsen uni', v:'ok'},
+  {ika:[1,2,3], txt:'Leikki-ikäinen nukkuu noin 10–13 tuntia vuorokaudessa, josta yöunta on yleensä noin 10 tuntia. Päiväunet jäävät yleensä pois 3–5-vuotiaana.', src:'Helsingin kaupunki: Pienen lapsen uni', v:'ok'},
+  {ika:[0,1,2,3], txt:'Tutut, joka ilta samanlaisina toistuvat iltarutiinit auttavat rauhoittumaan. Ne voi aloittaa jo vastasyntyneelle.', src:'Helsingin kaupunki: Vauvan uni', v:'ok', go:'rytmi'},
+  {ika:[1,2,3], txt:'Ruutujen katsominen kannattaa lopettaa viimeistään tuntia ennen nukkumaanmenoa.', src:'THL ja Opetushallitus 2026', v:'ok'}
+ ]},
+ {k:'ruoka', em:'🥕', t:'Ruoka', items:[
+  {ika:[0], txt:'Täysimetystä suositellaan 4–6 kuukauden ikään ja imetystä kiinteiden ruokien rinnalla vuoden ikään, halutessa pidempään.', src:'Pirkanmaan hyvinvointialue: Alle 1-vuotiaan ravitsemus; VRN ja THL 2026: Syödään yhdessä', v:'ok'},
+  {ika:[0], txt:'Kiinteiden ruokien maistelu aloitetaan yksilöllisesti noin 4–6 kuukauden iässä, kun vauva istuu tuettuna ja hallitsee pään liikkeet. Neuvola ohjaa aloituksessa.', src:'Pirkanmaan hyvinvointialue: Alle 1-vuotiaan ravitsemus; VRN ja THL 2026', v:'chk'},
+  {ika:[0,1,2,3], txt:'D-vitamiinilisää suositellaan kaikille lapsille ympäri vuoden, vauvoille kahden viikon iästä alkaen. Annos riippuu iästä ja vauvalla korvikkeen määrästä – tarkista oikea annos neuvolasta.', src:'VRN ja THL 2026: Syödään yhdessä; Pirkanmaan hyvinvointialue', v:'chk'},
+  {ika:[1,2,3], txt:'Koko perheelle suositellaan monipuolista, kasvipainotteista ruokavaliota. Yhteiset ateriat, kannustava ruokapuhe ja lapsen osallistuminen ruokapuuhiin vahvistavat myönteistä suhdetta ruokaan.', src:'VRN ja THL 2026: Syödään yhdessä – ruokasuositukset lapsiperheille (julkaistu 27.11.2026)', v:'ok'},
+  {ika:[1,2,3], txt:'Säännöllinen ateriarytmi on hyvän syömisen perusta: ateria tai välipala noin 3–4 tunnin välein, eli 4–6 kertaa päivässä.', src:'Helsingin kaupunki: Pienen lapsen ruokailu', v:'ok'},
+  {ika:[1,2,3], txt:'Aikuinen päättää, mitä tarjotaan; lapsi päättää melko pitkälle, kuinka paljon jaksaa syödä. Uutta ruokaa tarjotaan pieninä määrinä ja usein.', src:'Helsingin kaupunki: Leikki-ikäisen ruokaopas', v:'ok', act:'A044'},
+  {ika:[0,1,2,3], txt:'Lapsiperheiden ruokasuositukset uudistettiin 27.11.2026. Neuvolan esitteet voivat vielä olla vuoden 2019 suosituksen mukaisia.', src:'Ruokavirasto 27.11.2026', v:'chk'}
+ ]},
+ {k:'ruutu', em:'📱', t:'Ruutuaika', items:[
+  {ika:[0,1], txt:'Alle 2-vuotiaille ei suositella ruutuaikaa. Poikkeuksia voivat olla perheen yhteiset videopuhelut ja valokuvien katselu. Musiikkia, satuja ja äänikirjoja voi kuunnella ilman ruutua.', src:'THL ja Opetushallitus 2026: digisuositukset 0–13-vuotiaille', v:'ok'},
+  {ika:[1,2,3], txt:'2–5-vuotiaille suositellaan ruutuaikaa enintään tunti päivässä. Sisällön tulee sopia lapselle ja tukea kehitystä.', src:'THL ja Opetushallitus 2026', v:'ok'},
+  {ika:[3], txt:'6–10-vuotiaille suositellaan ruutuaikaa enintään tunti päivässä.', src:'THL ja Opetushallitus 2026', v:'ok'},
+  {ika:[0,1,2,3], txt:'Digilaitteita ei käytetä lapsen rauhoittamiseen tai tyynnyttämiseen.', src:'THL ja Opetushallitus 2026', v:'ok', go:'tunteet'}
+ ]}
+];
+
+const BETTER_Q = [
+ 'Mikä sai sinut tänään nauramaan?','Kenen kanssa leikit ulkona?','Mikä ruoka oli tänään parasta?',
+ 'Mitä rakensit, piirsit tai keksit tänään?','Oliko tänään jotain, mikä harmitti?','Mitä haluaisit leikkiä huomenna päiväkodissa?',
+ 'Kuka auttoi sinua tänään? Ketä sinä autoit?','Mikä laulu tai loru teillä oli tänään?','Jos päivä olisi eläin, mikä eläin se olisi?',
+ 'Näytä, miten te tänään liikuitte!','Mikä oli tänään hiljaisin hetki?','Mitä ihmeellistä näit ulkona?'
+];
+
+const TEL = [
+ {n:'Hätänumero', w:'Kun henki, terveys, omaisuus tai ympäristö on vaarassa.', t:'112', sos:true},
+ {n:'Päivystysapu', w:'Kiireellinen sairastuminen, kun et tiedä, tarvitaanko päivystystä.', t:'116117', d:'116 117'},
+ {n:'Myrkytystietokeskus', w:'Ympäri vuorokauden, maksuton.', t:'0800147111', d:'0800 147 111'},
+ {n:'Neuvola – Etelä-Pohjanmaan hyvinvointialue', w:'Perhesuunnittelu-, äitiys- ja lastenneuvolan yhteinen neuvontanumero. Ma–to 7–14, pe ja arkipyhien aattoina 7–13.', t:'062307900', d:'06 230 7900'},
+ {n:'Perhekeskuksen asiakasohjaus', w:'Tukea perheen arkeen. Ma–pe 9–15.', t:'062307850', d:'06 230 7850'},
+ {n:'MLL:n Vanhempainpuhelin', w:'Maksuton. Ma ja ti 10–13 ja 17–20, ke 10–13, to 14–20, pe 10–13. Myös chat.', t:'080092277', d:'0800 92277'},
+ {n:'MIELI Kriisipuhelin', w:'Keskusteluapua kriisissä, suomeksi ympäri vuorokauden.', t:'0925250111', d:'09 2525 0111'},
+ {n:'Sosiaali- ja kriisipäivystys (Etelä-Pohjanmaa)', w:'Kiireelliset asiat virka-ajan ulkopuolella.', t:'0444700444', d:'044 470 0444'},
+ {n:'Nollalinja', w:'Lähisuhdeväkivaltaa kokeneille ja heidän läheisilleen. Maksuton.', t:'116016', d:'116 016'}
+];
+
+const GROUPS_ESKARI = ['Karhuluola','Huvikumpu','Kesäkumpu','Vaahteramäki'];
+const HOME = {lat:62.793513, lon:22.908699};
+const POIS = [
+ {n:'Tanelinrannan päiväkoti ja koulu', ad:'Lehmustie 2–4, 60510 Hyllykallio', lat:62.793513, lon:22.908699, c:'#2E6B45', bg:'#E2EEE4', ic:'🏫', home:true,
+  d:'Kaavion keskipiste. Päiväkoti ja Tanelinrannan koulu ovat samassa rakennuksessa.', acts:[]},
+ {n:'Tanelinlampi', ad:'Virkistysalue, Lampitie', lat:62.79533, lon:22.90847, c:'#2F5F99', bg:'#E1EAF5', ic:'💧',
+  d:'Ympärivuotinen virkistysalue. Tiesitkö: lampi syntyi kuoppaan, josta louhittiin kiveä tienrakennukseen.', acts:['A056','A060','A025']},
+ {n:'Uimaranta ja leikkipaikka', ad:'Lampitie 6–10', lat:62.7953, lon:22.9119, c:'#B0502C', bg:'#F6E3D8', ic:'🏖️',
+  d:'Hiekkaranta ja Tanelinlammen leikkipaikka. Kesällä uimaranta on valvottu; talvella lammella on avanto.', acts:['A057','A047','A052']}
+];
+const PARKS = [
+ {h:'Kertunlaakso ja Tanelinranta', items:['Hernepuisto, Hernekuja 5','Karvajalan leikkipuisto, Maunulantie','Keinuhevosenpuisto, Raudikonkuja 8','Maitikkapuisto, Korpikuusentie 11','Mantelipuisto, Mantelitie 1','Mesikämmenpuisto, Nallenpolku 3','Miinanpuisto, Teuvonkatu 8','Pesäpuisto, Kolokuja 12','Teeripuisto, Hirvenpolku 6','Varsipuisto, Haaratie 2','Tanelinlammen leikkipaikka, Lampitie 6']},
+ {h:'Hyllykallio', items:['Latovuorenpuisto, Latovuorentie 11','Latvapuisto, Rimatie 5','Lehväpuisto, Oravatie 14','Matalamäenpuisto, Matalamäentie 11','Parkkipuisto, Kantotie 6','Pinopuisto, Pinotie 7','Pronssipuisto, Vaaramentie 9 B','Rajapuisto, Veljestentie 7','Suksipuisto, Kehätie 31']}
+];
+const OSM_EMBED = 'https://www.openstreetmap.org/export/embed.html?bbox=22.8960%2C62.7885%2C22.9230%2C62.7985&layer=mapnik&marker=62.79351%2C22.90870';
+const OSM_LINK = 'https://www.openstreetmap.org/?mlat=62.79351&mlon=22.90870#map=16/62.79351/22.90870';
+
+const SOURCES = [
+ {t:'Opetushallitus: Varhaiskasvatussuunnitelman perusteet 2022', w:'Oppimisen alueet, leikki, osallisuus ja kuvat kommunikoinnin tukena.', u:'https://www.oph.fi/fi/koulutus-ja-tutkinnot/varhaiskasvatussuunnitelmien-perusteet'},
+ {t:'Opetushallitus: Esiopetuksen opetussuunnitelman perusteet (voimaan 1.8.2025)', w:'Esiopetuksen tavoitteet ja leikkiin perustuva oppiminen.', u:'https://www.oph.fi'},
+ {t:'OKM (2016): Iloa, leikkiä ja yhdessä tekemistä – Varhaisvuosien fyysisen aktiivisuuden suositukset', w:'3 h liikkumista päivässä, josta 1 h reipasta; istumisen tauotus; ulkoilu joka päivä.', u:'https://core.ac.uk/download/157586653.pdf'},
+ {t:'THL ja Opetushallitus (22.1.2026): Digitaalisten laitteiden vapaa-ajan käytön kansalliset suositukset 0–13-vuotiaille', w:'Ruutuaika iän mukaan, ruudut pois tuntia ennen nukkumaanmenoa, ei rauhoittamiseen.', u:'https://www.oph.fi/fi/uutiset/2026/digisuositukset-lapsille-ovat-valmiit-omia-alypuhelimia-ei-suositella-alle-13'},
+ {t:'THL: Lasten digisuositukset 0–13-vuotiaille', w:'Suositusten verkkosivu.', u:'https://thl.fi/aiheet/lapset-nuoret-ja-perheet/hyvinvointi-ja-terveys/lasten-ja-nuorten-digitaalinen-hyvinvointi-ja-turvallisuus/lasten-digisuositukset-0-13-vuotiaille'},
+ {t:'VRN ja THL (2026): Syödään yhdessä – ruokasuositukset lapsiperheille, 3. uudistettu painos', w:'Julkaistu 27.11.2026: kasvipainotteinen ruokavalio, yhteiset ateriat, D-vitamiinilisä.', u:'https://urn.fi/URN:ISBN:978-952-408-764-3'},
+ {t:'Ruokavirasto: Uudistetut lapsiperheiden ruokasuositukset (27.11.2026)', w:'Tiedote suositusten keskeisestä sisällöstä.', u:'https://www.ruokavirasto.fi/elintarvikkeet/terveytta-edistava-ruokavalio/uutiset/uudistetut-lapsiperheiden-ruokasuositukset-tukevat-seka-ihmisen-etta-ympariston-terveytta/'},
+ {t:'Pirkanmaan hyvinvointialue: Alle 1-vuotiaan ravitsemus', w:'Imetys, kiinteiden aloitus ja D-vitamiinilisä vauvalle.', u:'https://www.pirha.fi/documents/d/hyvinvointiaelintavoilla/alle-1-vuotiaan-ravitsemus'},
+ {t:'Helsingin kaupunki: Leikki-ikäisen ruokaopas 1–6-vuotiaille', w:'Aikuinen päättää tarjottavan, lapsi syömänsä määrän.', u:'https://www.hel.fi/static/sote/perheentuki/pdf/Leikki-ik%c3%a4isen%20ruokaopas%201-6-vuotiaille%20_12_2016.pdf'},
+ {t:'Helsingin kaupunki: Pienen lapsen ruokailu', w:'Ateriarytmi 3–4 tunnin välein.', u:'https://www.hel.fi/en/health-and-social-services/child-and-family-services/helsinki-for-families-with-children/with-a-young-child/young-childs-meals'},
+ {t:'Helsingin kaupunki: Pienen lapsen uni', w:'Unen tarve 1-vuotiaana ja leikki-iässä, päiväunet.', u:'https://www.hel.fi/fi/sosiaali-ja-terveyspalvelut/lasten-ja-perheiden-palvelut/lapsiperheiden-helsinki/pienen-lapsen-kanssa/pienen-lapsen-uni'},
+ {t:'Helsingin kaupunki: Vauvan uni', w:'Turvallinen nukkumapaikka ja iltarutiinit vastasyntyneestä.', u:'https://www.hel.fi/fi/sosiaali-ja-terveyspalvelut/lasten-ja-perheiden-palvelut/lapsiperheiden-helsinki/vauvan-kanssa/vauvan-uni'},
+ {t:'Helsingin kaupunki: Vauvan itku', w:'Rauhoittelu, avun pyytäminen ja ravistelun vaara.', u:'https://www.hel.fi/fi/sosiaali-ja-terveyspalvelut/lasten-ja-perheiden-palvelut/lapsiperheiden-helsinki/vauvan-kanssa/vauvan-itku'},
+ {t:'Helsingin kaupunki: Vauvan liikkumisen kehitys', w:'Vatsamakuu ja lattialla liikkuminen.', u:'https://www.hel.fi/fi/sosiaali-ja-terveyspalvelut/lasten-ja-perheiden-palvelut/lapsiperheiden-helsinki/vauvan-kanssa/vauvan-liikkumisen-kehitys'},
+ {t:'THL (2019): Vauvan turvallinen nukuttaminen – Tiedä ja toimi', w:'Selällään nukuttaminen omassa sängyssä samassa huoneessa.', u:'https://thl.fi'},
+ {t:'Jyväskylän kaupunki: Uniopas pikkulapsiperheille', w:'Vastasyntyneen unen tarve.', u:'https://www.jyvaskyla.fi/sites/default/files/atoms/files/uniopas.pdf'},
+ {t:'Koivuniemi ym. (2021): Varhaiskasvatushenkilöstön käsityksiä lasten tunteiden säätelytaitojen kehittymisestä, JECER', w:'Aikuinen lapsen tunteiden kanssasäätelijänä.', u:'https://journal.fi/jecer/article/download/114166/67365/221729'},
+ {t:'Kesäläinen, J.: Lasten tunnesäätely, leikki ja kognitiiviset valmiudet varhaiserityiskasvatuksessa (Helsingin yliopisto)', w:'Jokainen lapsi tarvitsee aikuisen kanssasäätelyä.', u:'https://helda.helsinki.fi/server/api/core/bitstreams/f7f19312-4408-434d-a014-880a02aedc9c/content'},
+ {t:'Karlsson, L.: Sadutus – avain osallistavaan toimintakulttuuriin ja sadutusohje', w:'Lapsen kuuleminen sadutuksen avulla.', u:'https://www.sotkamo.fi/wp-content/uploads/2018/07/Vaka_Sadutusmenetelma.pdf'},
+ {t:'Opetushallitus: Lasten sosioemotionaalisten taitojen tukeminen varhaiskasvatuksessa', w:'Vertaisryhmä ja yhteisöön kuuluminen.', u:'https://www.oph.fi/fi/koulutus-ja-tutkinnot/lasten-sosioemotionaalisten-taitojen-tukeminen-varhaiskasvatuksessa'},
+ {t:'Lasten näkemyksiä kuvien käytöstä siirtymätilanteiden tukena (Theseus)', w:'Kuvitettu päiväjärjestys ja rutiinien tunteminen.', u:'https://www.theseus.fi/handle/10024/703515'},
+ {t:'Tampereen yliopiston perheinfo: Varhaiskasvatuksen aloittaminen', w:'Lyhyt ja selkeä heippa.', u:'https://webpages.tuni.fi/perheinfo/wp-content/uploads/2026/02/Varhaiskasvatuksen-aloittaminen.pdf'},
+ {t:'Varhaiskasvatuslaki 540/2018', w:'Lapsen vasu laaditaan yhdessä huoltajan kanssa (23 §); suojaus kiusaamiselta.', u:'https://www.finlex.fi'},
+ {t:'Perusopetuslaki 628/1998, 26 a §', w:'Velvollisuus osallistua esiopetukseen.', u:'https://www.finlex.fi'},
+ {t:'YK:n lapsen oikeuksien sopimus', w:'Lapsen etu, oikeus tulla kuulluksi, oikeus lepoon ja leikkiin.', u:'https://www.unicef.fi'},
+ {t:'Etelä-Pohjanmaan hyvinvointialue: Seinäjoen sosiaali- ja terveyskeskuksen yhteystietoesite 5/2026', w:'Neuvolan neuvontanumero, perhekeskus, kriisipäivystys, 116 117, 112.', u:'https://www.hyvaep.fi/uploads/2026/06/seinajoen-sosiaali-ja-terveyskeskuksen-yhteystietoesite_052026.pdf'},
+ {t:'MLL: Vanhempainpuhelin', w:'Numero ja päivystysajat.', u:'https://www.mll.fi/vanhemmille/vanhempainpuhelin/'},
+ {t:'HUS: Myrkytystietokeskus', w:'Ympärivuorokautinen neuvonta.', u:'https://www.myrkytystietokeskus.fi'},
+ {t:'MIELI ry: Kriisipuhelin', w:'Keskusteluapua ympäri vuorokauden.', u:'https://mieli.fi/tukea-ja-apua/kriisipuhelin/'},
+ {t:'Nollalinja', w:'Auttava puhelin lähisuhdeväkivaltaa kokeneille.', u:'https://nollalinja.fi'},
+ {t:'Seinäjoen kaupunki: Tanelinrannan päiväkoti', w:'Osoite, ryhmät, aukiolo ja esiopetus.', u:'https://www.seinajoki.fi/kasvatus-ja-opetus/varhaiskasvatus-ja-esiopetus/paivakodit/tanelinrannan-paivakoti/'},
+ {t:'Seinäjoen kaupunki: Leikkipuistot 2024', w:'Kertunlaakson, Tanelinrannan ja Hyllykallion leikkipuistot.', u:'https://seinajoki.fi/wp-content/uploads/2024/11/leikkipuistot_2024.pdf'},
+ {t:'Seinäjoen kaupunki: Tanelinrannan uimavesiprofiili', w:'Uimarannan osoite ja koordinaatit.', u:'https://www.seinajoki.fi/wp-content/uploads/2022/06/2020-Tanelinranta-Uimavesiprofiili.pdf'},
+ {t:'Seinäjoen kaupunki: Puistoesite 2015 (Tanelinlampi)', w:'Lammen synty ja koordinaatit.', u:'https://www.seinajoki.fi/wp-content/uploads/2020/02/sjk_puistoesite_2015_web.pdf'},
+ {t:'Visit Seinäjoki: Winter swimming in Seinäjoki', w:'Tanelinlammen avantosauna, Lampitie.', u:'https://visitseinajoki.fi/en/stories/winter-swimming-in-seinajoki/'},
+ {t:'Fonecta: Tanelinrannan päiväkoti', w:'Osoitteen koordinaatit kaavioon.', u:'https://www.fonecta.fi/profiili/tanelinrannan-paivakoti/910724'},
+ {t:'OpenStreetMap', w:'Verkkokartta (© OpenStreetMapin tekijät, ODbL).', u:'https://www.openstreetmap.org'}
+];
+
+/* ---------- Asetukset: tallennus vain käyttäjän luvalla ---------- */
+const STORE_KEY = 'perheenapuri.v1.asetukset';
+let remember = false;
+let age = 2;
+let soundOn = true;
+const rt = {aamu: defaultSteps('aamu'), ilta: defaultSteps('ilta')};
+function defaultSteps(k){ return STEPS[k].map(s => ({id: s.id, on: true})); }
+function store(){ try{ return window.localStorage; }catch(e){ return null; } }
+function saveSettings(){
+  if(!remember) return;
+  const ls = store(); if(!ls) return;
+  try{ ls.setItem(STORE_KEY, JSON.stringify({v:1, ika:age, sound:soundOn, aamu:rt.aamu, ilta:rt.ilta})); }catch(e){}
+}
+function clearSettings(){ const ls = store(); if(!ls) return; try{ ls.removeItem(STORE_KEY); }catch(e){} }
+function cleanSteps(k, arr){
+  if(!Array.isArray(arr)) return null;
+  const known = new Set(STEPS[k].map(s => s.id)); const seen = new Set(); const out = [];
+  arr.forEach(x => { if(x && typeof x.id === 'string' && known.has(x.id) && !seen.has(x.id)){ seen.add(x.id); out.push({id:x.id, on: x.on !== false}); } });
+  STEPS[k].forEach(s => { if(!seen.has(s.id)) out.push({id:s.id, on:true}); });
+  return out;
+}
+function loadSettings(){
+  const ls = store(); if(!ls) return;
+  let raw = null; try{ raw = ls.getItem(STORE_KEY); }catch(e){ return; }
+  if(!raw) return;
+  try{
+    const s = JSON.parse(raw);
+    if(!s || s.v !== 1) return;
+    remember = true;
+    if([0,1,2,3].includes(s.ika)) age = s.ika;
+    if(typeof s.sound === 'boolean') soundOn = s.sound;
+    const a = cleanSteps('aamu', s.aamu); if(a) rt.aamu = a;
+    const i = cleanSteps('ilta', s.ilta); if(i) rt.ilta = i;
+  }catch(e){}
+}
+
+/* ---------- Navigointi ---------- */
+const VIEWS = ['tanaan','rytmi','leikit','retket','tunteet','suositukset','paivakoti','jaksaminen','lahteet'];
+function show(id, keepScroll){
+  if(!VIEWS.includes(id)) id = 'tanaan';
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
+  $$('section.view').forEach(s => s.classList.toggle('active', s.id === 'v-' + id));
+  if(location.hash !== '#' + id){ try{ history.replaceState(null, '', location.pathname + location.search + '#' + id); }catch(e){} }
+  if(!keepScroll) window.scrollTo(0, 0);
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+$$('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+window.addEventListener('hashchange', () => { if(!handleKotiinHash()) show(location.hash.slice(1)); });
+
+/* ---------- Ilmoitus ja kopiointi ---------- */
+let toastTimer = null;
+function toast(msg){
+  $('#toastTxt').textContent = msg;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 7000);
+}
+$('#toastClose').addEventListener('click', () => $('#toast').classList.remove('show'));
+
+/* ---------- Yhteiset apurit ---------- */
+function alueChip(a){ const v = ALUEET[a]; return `<span class="chip ${v.cls}">${esc(v.lyh)}</span>`; }
+const SEASON = (() => { const m = new Date().getMonth(); return (m === 11 || m <= 1) ? 'lumi' : (m >= 8 && m <= 10 ? 'sade' : 'pouta'); })();
+function placeTxt(p){ return p === 'sisa' ? 'sisällä' : p === 'ulko' ? 'ulkona' : 'sisällä tai ulkona'; }
+function actCard(x, opts){
+  opts = opts || {};
+  const chips = `${alueChip(x.a)}${x.shared ? '<span class="chip both">Myös Hoitajanapurissa</span>' : '<span class="chip home">Kotileikki</span>'}${x.tr ? '<span class="chip tr">Tanelinranta</span>' : ''}`;
+  const meta = `<span>${x.ika.map(i => IKA[i]).join(', ')}</span>·<span>${placeTxt(x.p)}</span>·<span>${x.min} min</span>·<span>${esc(LIIKE[x.l])}</span>`;
+  const extra = opts.compact ? '' : `<div class="meta">Tarvikkeet: ${esc(x.t)}${x.s ? ' · Sää: ' + x.s.map(w => SAA[w].toLowerCase()).join(', ') : ''}</div>`;
+  return `<article class="card act"><h3>${esc(x.n)}</h3><div class="meta">${chips}</div><div class="meta" style="margin-top:4px">${meta}</div><p style="margin-top:6px">${esc(x.k)}</p>${extra}${x.koti ? `<div class="tip home"><b>Kotona:</b> ${esc(x.koti)}</div>` : ''}${x.tv ? `<div class="tip safe"><b>Turvallisuus:</b> ${esc(x.tv)}</div>` : ''}<div class="tip"><b>Lapsen ääni:</b> ${esc(x.o)}</div></article>`;
+}
+
+/* ---------- Ikävalinta ---------- */
+function renderAgeSel(){
+  ['#ageSel','#ageSel2'].forEach(sel => {
+    $(sel).innerHTML = IKA_BTN.map(([v,l]) => `<button data-age="${v}" aria-pressed="${v === age}">${esc(l)}</button>`).join('');
+  });
+  $$('[data-age]').forEach(b => b.addEventListener('click', () => setAge(Number(b.dataset.age))));
+}
+function setAge(v){
+  age = v; renderAgeSel();
+  $('#bIka').value = String(age); bankFocus = null;
+  renderToday(); renderBank(); renderRec(); saveSettings();
+}
+
+/* ---------- Tänään ---------- */
+function renderToday(){
+  const fits = ACTS.filter(x => x.ika.includes(age));
+  const ins = fits.filter(x => x.p !== 'ulko');
+  const outs = fits.filter(x => x.p !== 'sisa' && (!x.s || x.s.includes(SEASON)) && !x.tr);
+  const pick = [];
+  if(ins.length) pick.push(rnd(ins));
+  if(outs.length){ let o = rnd(outs); let g = 0; while(pick[0] && o.id === pick[0].id && g++ < 10) o = rnd(outs); if(!pick[0] || o.id !== pick[0].id) pick.push(o); }
+  $('#todayActs').innerHTML = pick.map(x => actCard(x, {compact:true})).join('') || '<p class="lead">Ei ehdotuksia tälle iälle.</p>';
+}
+$('#todayNew').addEventListener('click', renderToday);
+const doy = Math.floor((Date.now() - new Date(new Date().getFullYear(),0,0)) / 864e5);
+let tipIdx = doy % TIPS.length;
+function renderTip(){ $('#tipText').textContent = TIPS[tipIdx].q; $('#tipSrc').textContent = 'Lähde: ' + TIPS[tipIdx].s; }
+$('#nextTip').addEventListener('click', () => { tipIdx = (tipIdx + 1) % TIPS.length; renderTip(); });
+
+function renderRememberInfo(){ $('#rememberInfo').textContent = remember ? 'Valinnat muistetaan tällä laitteella.' : 'Mitään ei tallenneta.'; }
+$('#remember').addEventListener('change', e => {
+  remember = e.target.checked;
+  if(remember){ saveSettings(); if(!store()) toast('Tämä selain ei salli tallennusta – valinnat katoavat, kun suljet sivun.'); else toast('Valinnat muistetaan tällä laitteella.'); }
+  else { clearSettings(); toast('Tallennetut valinnat poistettiin.'); }
+  renderRememberInfo();
+});
+$('#forget').addEventListener('click', () => {
+  clearSettings(); remember = false; $('#remember').checked = false;
+  rt.aamu = defaultSteps('aamu'); rt.ilta = defaultSteps('ilta'); renderSteps();
+  renderRememberInfo(); toast('Tallennetut tiedot tyhjennetty.');
+});
+
+/* ---------- Arjen rytmi ---------- */
+let rKind = 'aamu';
+const stepDef = (k, id) => STEPS[k].find(s => s.id === id);
+function renderSteps(){
+  const list = rt[rKind];
+  $('#rSteps').innerHTML = list.map((s, i) => { const d = stepDef(rKind, s.id); return `<li class="${s.on ? '' : 'off'}"><span class="e" aria-hidden="true">${d.e}</span><label><input type="checkbox" data-si="${i}" ${s.on ? 'checked' : ''}> <span class="l">${esc(d.l)}</span></label><span class="row" style="gap:4px"><button class="btn small" data-up="${i}" aria-label="Siirrä ylös: ${esc(d.l)}" ${i === 0 ? 'disabled' : ''}>↑</button><button class="btn small" data-down="${i}" aria-label="Siirrä alas: ${esc(d.l)}" ${i === list.length - 1 ? 'disabled' : ''}>↓</button></span></li>`; }).join('');
+  $$('#rSteps [data-si]').forEach(c => c.addEventListener('change', () => { list[Number(c.dataset.si)].on = c.checked; renderSteps(); saveSettings(); }));
+  $$('#rSteps [data-up]').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.up); [list[i-1], list[i]] = [list[i], list[i-1]]; renderSteps(); saveSettings(); }));
+  $$('#rSteps [data-down]').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.down); [list[i+1], list[i]] = [list[i], list[i+1]]; renderSteps(); saveSettings(); }));
+}
+$$('[data-r]').forEach(b => b.addEventListener('click', () => {
+  rKind = b.dataset.r; $$('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  renderSteps(); if($('#rStage').classList.contains('on')) openStage();
+}));
+$('#rReset').addEventListener('click', () => { rt[rKind] = defaultSteps(rKind); renderSteps(); saveSettings(); });
+let rDone = new Set();
+function openStage(){
+  rDone = new Set();
+  $('#rTitle').textContent = R_NAME[rKind];
+  renderStage();
+  $('#rStage').classList.add('on');
+}
+function renderStage(){
+  const on = rt[rKind].filter(s => s.on);
+  $('#rGrid').innerHTML = on.map((s, i) => { const d = stepDef(rKind, s.id); return `<button class="rcard" data-rc="${s.id}" aria-pressed="${rDone.has(s.id)}"><span class="n">${i+1}</span><span class="e" aria-hidden="true">${d.e}</span><span class="l">${esc(d.l)}</span></button>`; }).join('') || '<p class="lead">Valitse vähintään yksi vaihe.</p>';
+  $('#rProg').textContent = on.length ? `${rDone.size} / ${on.length} valmiina` : '';
+  $('#rDone').textContent = on.length && rDone.size === on.length ? 'Kaikki tehty – hienosti!' : '';
+  $$('#rGrid [data-rc]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.rc; if(rDone.has(id)) rDone.delete(id); else rDone.add(id);
+    const wasDone = rDone.size === on.length; renderStage();
+    if(wasDone && rDone.has(id)) chime();
+  }));
+}
+$('#rShow').addEventListener('click', () => { openStage(); $('#rStage').scrollIntoView({behavior:'smooth', block:'start'}); ensureAudio(); });
+$('#rAgain').addEventListener('click', () => { rDone = new Set(); renderStage(); });
+$('#rClose').addEventListener('click', () => { $('#rStage').classList.remove('on'); if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); });
+$('#rFull').addEventListener('click', () => fullscreen($('#rStage')));
+$('#rPrint').addEventListener('click', () => {
+  openStage(); document.body.classList.add('print-routine');
+  setTimeout(() => { window.print(); document.body.classList.remove('print-routine'); }, 50);
+});
+function fullscreen(el){
+  if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
+  else if(el.requestFullscreen){ el.requestFullscreen().catch(() => toast('Koko näyttö ei ole tässä selaimessa käytettävissä.')); }
+  else toast('Koko näyttö ei ole tässä selaimessa käytettävissä.');
+}
+
+/* ---------- Siirtymäapuri (sama logiikka kuin Hoitajanapurissa) ---------- */
+let trSel = TRANS[0], trDur = 3;
+$('#trPicks').innerHTML = TRANS.map((t,i) => `<button class="pick" data-i="${i}" aria-pressed="${i === 0}"><span class="e" aria-hidden="true">${t.e}</span><span class="l">${esc(t.l)}</span></button>`).join('');
+$$('.pick').forEach(b => b.addEventListener('click', () => { trSel = TRANS[Number(b.dataset.i)]; $$('.pick').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }));
+const DURS = [1,2,3,5,10];
+$('#trDurs').innerHTML = DURS.map(d => `<button class="dur" data-d="${d}" aria-pressed="${d === trDur}">${d} min</button>`).join('');
+$$('.dur').forEach(b => b.addEventListener('click', () => { trDur = Number(b.dataset.d); $$('.dur').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }));
+$('#trSound').addEventListener('change', e => { soundOn = e.target.checked; saveSettings(); });
+
+const C = 2 * Math.PI * 88;
+let trTotal = 0, trEnd = 0, trLeft = 0, trTick = null, trPaused = false, trWarned = false, audioCtx = null;
+function fmt(ms){ const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2,'0'); }
+function ensureAudio(){
+  try{ if(!audioCtx){ const AC = window.AudioContext || window.webkitAudioContext; if(AC) audioCtx = new AC(); } if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); }catch(e){}
+}
+function chime(){
+  if(!soundOn || !audioCtx) return;
+  try{
+    const now = audioCtx.currentTime;
+    [523.25, 659.25, 783.99].forEach((f,i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now + i * 0.28);
+      g.gain.exponentialRampToValueAtTime(0.22, now + i * 0.28 + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.28 + 1.0);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i * 0.28); o.stop(now + i * 0.28 + 1.05);
+    });
+  }catch(e){}
+}
+function trRender(){
+  const left = trPaused ? trLeft : Math.max(0, trEnd - Date.now());
+  $('#stTime').textContent = fmt(left);
+  $('#ring').setAttribute('stroke-dashoffset', String(C * (1 - left / trTotal)));
+  const ring = $('#ring');
+  if(left <= Math.min(60000, trTotal / 3) && left > 0){ ring.setAttribute('stroke', '#C58B12'); if(!trWarned){ trWarned = true; $('#stMsg').textContent = 'Vielä hetki!'; } }
+  if(left <= 0 && !trPaused){
+    clearInterval(trTick); trTick = null;
+    ring.setAttribute('stroke', '#B0502C');
+    $('#stMsg').textContent = 'Nyt on aika: ' + trSel.l + '!';
+    $('#stage').classList.add('done');
+    $('#stPause').disabled = true;
+    chime();
+  }
+}
+$('#trStart').addEventListener('click', () => {
+  ensureAudio();
+  trTotal = trDur * 60000; trEnd = Date.now() + trTotal; trPaused = false; trWarned = false;
+  $('#stNext').textContent = 'Seuraavaksi: ' + trSel.l;
+  $('#stEmoji').textContent = trSel.e;
+  $('#stRhyme').textContent = trSel.r;
+  $('#stMsg').textContent = '';
+  $('#ring').setAttribute('stroke', '#2E6B45');
+  $('#stage').classList.add('on'); $('#stage').classList.remove('done');
+  $('#stPause').disabled = false; $('#stPause').textContent = 'Tauko';
+  $('#trSetup').style.display = 'none';
+  clearInterval(trTick); trTick = setInterval(trRender, 250); trRender();
+  $('#stage').scrollIntoView({behavior:'smooth', block:'start'});
+});
+$('#stPause').addEventListener('click', () => {
+  if(!trPaused){ trLeft = Math.max(0, trEnd - Date.now()); trPaused = true; $('#stPause').textContent = 'Jatka'; }
+  else { trEnd = Date.now() + trLeft; trPaused = false; $('#stPause').textContent = 'Tauko'; }
+  trRender();
+});
+$('#stStop').addEventListener('click', () => {
+  clearInterval(trTick); trTick = null; trPaused = false;
+  $('#stage').classList.remove('on','done'); $('#trSetup').style.display = '';
+  if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+});
+$('#stFull').addEventListener('click', () => fullscreen($('#stage')));
+
+/* ---------- Leikit ---------- */
+let bankFocus = null;
+const bAlue = $('#bAlue');
+Object.entries(ALUEET).forEach(([k,v]) => { const o = document.createElement('option'); o.value = k; o.textContent = v.nimi; bAlue.appendChild(o); });
+function renderBank(){
+  if(bankFocus && ACT_BY_ID[bankFocus]){
+    const x = ACT_BY_ID[bankFocus];
+    $('#bFocus').innerHTML = `<div class="focusbar"><span>Näytetään yksi leikki.</span><button class="btn small" id="bAll">Näytä kaikki leikit</button></div>`;
+    $('#bAll').addEventListener('click', () => { bankFocus = null; renderBank(); });
+    $('#bCount').textContent = '';
+    $('#bankList').innerHTML = actCard(x);
+    return;
+  }
+  $('#bFocus').innerHTML = '';
+  const ika = $('#bIka').value, paikka = $('#bPaikka').value, alue = $('#bAlue').value, liike = $('#bLiike').value;
+  const q = $('#bHaku').value.trim().toLowerCase();
+  const list = ACTS.filter(x => (ika === '' || x.ika.includes(Number(ika))) && (!paikka || (paikka === 'tr' ? !!x.tr : (x.p === paikka || x.p === 'molemmat'))) && (!alue || x.a === alue) && (liike === '' || x.l === Number(liike)) && (!q || (x.n + ' ' + x.k + ' ' + x.t + ' ' + (x.koti || '')).toLowerCase().includes(q)));
+  $('#bCount').textContent = list.length + ' / ' + ACTS.length + ' leikkiä';
+  $('#bankList').innerHTML = list.map(x => actCard(x)).join('') || '<p class="lead">Ei osumia – kokeile väljempiä valintoja.</p>';
+}
+['#bIka','#bPaikka','#bAlue','#bLiike'].forEach(s => $(s).addEventListener('change', () => { bankFocus = null; renderBank(); }));
+$('#bHaku').addEventListener('input', () => { bankFocus = null; renderBank(); });
+function openAct(id){ if(!ACT_BY_ID[id]) return; bankFocus = id; renderBank(); show('leikit'); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-actid]'); if(b){ e.preventDefault(); openAct(b.dataset.actid); } });
+
+/* ---------- Lähiretket ---------- */
+function geoDelta(p){
+  const dy = (p.lat - HOME.lat) * 110574;
+  const dx = (p.lon - HOME.lon) * 111320 * Math.cos(HOME.lat * Math.PI / 180);
+  return {dx, dy, d: Math.hypot(dx, dy)};
+}
+function dirWord(dx, dy){
+  const ang = (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+  return ['pohjoiseen','koilliseen','itään','kaakkoon','etelään','lounaaseen','länteen','luoteeseen'][Math.round(ang / 45) % 8];
+}
+const round10 = v => Math.round(v / 10) * 10;
+function renderMap(){
+  const W = 400, H = 380, cx = 200, cy = 205, s = 0.55, F = 'font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif"';
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kaavio: Tanelinlampi noin 200 metriä pohjoiseen ja uimaranta noin 260 metriä koilliseen päiväkodista">`;
+  g += `<rect width="${W}" height="${H}" fill="#F3EFE4"/>`;
+  [100,200,300].forEach(r => {
+    const lx = cx - r * s * 0.707, ly = cy + r * s * 0.707;
+    g += `<circle cx="${cx}" cy="${cy}" r="${r * s}" fill="none" stroke="#C9BFA9" stroke-width="1.2" stroke-dasharray="4 5"/>`;
+    g += `<text x="${lx - 4}" y="${ly + 12}" text-anchor="end" font-size="11" fill="#7A7266" ${F}>${r} m</text>`;
+  });
+  g += `<g transform="translate(366,40)"><path d="M0,-20 L8,6 L0,1 L-8,6 Z" fill="#23211D"/><text x="0" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#23211D" ${F}>P</text></g>`;
+  g += `<g transform="translate(20,34)"><line x1="0" y1="0" x2="${100 * s}" y2="0" stroke="#23211D" stroke-width="3"/><line x1="0" y1="-5" x2="0" y2="5" stroke="#23211D" stroke-width="2"/><line x1="${100 * s}" y1="-5" x2="${100 * s}" y2="5" stroke="#23211D" stroke-width="2"/><text x="${100 * s / 2}" y="-8" text-anchor="middle" font-size="11" fill="#23211D" ${F}>100 m</text></g>`;
+  const pts = POIS.filter(p => p.lat).map(p => { const q = geoDelta(p); return {p, x: cx + q.dx * s, y: cy - q.dy * s, dx: q.dx, d: q.d}; });
+  pts.filter(t => !t.p.home).forEach(t => { g += `<line x1="${cx}" y1="${cy}" x2="${t.x.toFixed(1)}" y2="${t.y.toFixed(1)}" stroke="${t.p.c}" stroke-width="1.6" stroke-dasharray="2 4" opacity=".75"/>`; });
+  pts.forEach(t => {
+    const left = t.dx < -5, home = !!t.p.home;
+    const anchor = home ? 'middle' : (left ? 'end' : 'start');
+    const tx = home ? t.x : (left ? t.x - 16 : t.x + 16), ty = home ? t.y + 34 : t.y + 4;
+    const label = home ? 'Päiväkoti ja koulu' : t.p.n.split(' ja ')[0];
+    g += `<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${home ? 14 : 11}" fill="${t.p.c}" stroke="#FFFDF8" stroke-width="3"/>`;
+    g += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="#23211D" ${F}>${esc(label)}</text>`;
+    if(!home) g += `<text x="${tx.toFixed(1)}" y="${(ty + 15).toFixed(1)}" text-anchor="${anchor}" font-size="11" fill="#5F584F" ${F}>noin ${round10(t.d)} m</text>`;
+  });
+  g += `<text x="${W - 12}" y="${H - 12}" text-anchor="end" font-size="10" fill="#7A7266" ${F}>Kaavio, ei mittatarkka</text></svg>`;
+  $('#mapSvg').innerHTML = g;
+  $('#poiList').innerHTML = POIS.map(p => {
+    let dist = '';
+    if(p.lat && !p.home){ const q = geoDelta(p); dist = `<div class="meta">Linnuntietä noin ${round10(q.d)} m päiväkodilta ${dirWord(q.dx, q.dy)}</div>`; }
+    const acts = p.acts.length ? `<div class="row" style="margin-top:8px;gap:6px">${p.acts.filter(id => ACT_BY_ID[id]).map(id => `<button class="chip a-tty" data-actid="${id}" style="border:none;cursor:pointer">${esc(ACT_BY_ID[id].n)}</button>`).join('')}</div>` : '';
+    return `<div class="card poi"><div class="pin" style="background:${p.bg}" aria-hidden="true">${p.ic}</div><div><h3>${esc(p.n)}</h3><div class="meta">${esc(p.ad)}</div>${dist}<p style="margin:6px 0 0;font-size:.95rem">${esc(p.d)}</p>${acts}</div></div>`;
+  }).join('');
+  $('#parkList').innerHTML = PARKS.map(gp => `<p style="font-weight:600;margin:8px 0 0">${esc(gp.h)}</p><ul class="parks">${gp.items.map(i => '<li>' + esc(i) + '</li>').join('')}</ul>`).join('');
+  $('#osmLink').href = OSM_LINK;
+}
+$('#osmBtn').addEventListener('click', () => {
+  if($('#osmBox iframe')){ $('#osmBox').innerHTML = ''; $('#osmBtn').textContent = 'Näytä verkkokartta'; return; }
+  $('#osmBox').innerHTML = `<iframe title="Tanelinrannan lähialue OpenStreetMapissa" src="${OSM_EMBED}" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
+  $('#osmBtn').textContent = 'Piilota verkkokartta';
+});
+
+/* ---------- Lapsen puolella ---------- */
+$('#calmList').innerHTML = CALM.map(c => '<li>' + esc(c) + '</li>').join('');
+$('#calmActs').innerHTML = CALM_ACTS.filter(id => ACT_BY_ID[id]).map(id => `<button class="btn small" data-actid="${id}">${esc(ACT_BY_ID[id].n)}</button>`).join('');
+$('#sitList').innerHTML = SITS.map(x => `<details class="sit"><summary><span class="em" aria-hidden="true">${x.em}</span><span><span class="t">${esc(x.t)}</span><br><span class="s">${esc(x.s)}</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="sitbody"><div class="need"><b>Lapsi tarvitsee:</b> ${esc(x.need)}</div><h4 class="h-try">Kokeile</h4><ul>${x.try.map(i => '<li>' + esc(i) + '</li>').join('')}</ul><h4 class="h-avoid">Vältä</h4><ul>${x.avoid.map(i => '<li>' + esc(i) + '</li>').join('')}</ul><h4 class="h-why">Miksi</h4><p>${esc(x.why)}</p><div class="src">Lähde: ${esc(x.src)}</div></div></details>`).join('');
+
+/* ---------- Suositukset ---------- */
+function renderRec(){
+  $('#recList').innerHTML = REC.map(r => {
+    const items = r.items.filter(i => i.ika.includes(age));
+    if(!items.length) return '';
+    return `<div class="card rec"><h3><span aria-hidden="true">${r.em}</span>${esc(r.t)}</h3><ul>${items.map(i => `<li><div>${esc(i.txt)}</div><div class="meta" style="margin-top:4px">${i.v === 'ok' ? '<span class="chip ok">Tarkistettu</span>' : '<span class="chip chk">Vahvista neuvolasta</span>'}<span>${esc(i.src)}</span></div>${i.act && ACT_BY_ID[i.act] ? `<div class="row" style="margin-top:6px"><button class="btn small" data-actid="${i.act}">Leikki: ${esc(ACT_BY_ID[i.act].n)}</button></div>` : ''}${i.go ? `<div class="row" style="margin-top:6px"><button class="btn small" data-goto="${i.go}">${i.go === 'rytmi' ? 'Avaa rutiinikortti' : 'Rauhoittumiskeinot'}</button></div>` : ''}</li>`).join('')}</ul></div>`;
+  }).join('');
+  $$('#recList [data-goto]').forEach(b => b.addEventListener('click', () => show(b.dataset.goto)));
+}
+
+/* ---------- Päiväkoti: Kotiin-koodi v1 ----------
+   Muoto: K1-Tnn-Annn[-Annn…]-C  (1–6 leikkiä). C = tarkistusmerkki (ISO 7064 MOD 37,36).
+   Lukija näyttää vain sovelluksen omaa sisältöä: koodista ei koskaan näytetä vapaata tekstiä. */
+const KOODI_MAX_IN = 300;
+const KOODI_RE = /^K1-T\d{2}(?:-A\d{3}){1,6}-[0-9A-Z]$/;
+const ALNUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+/* Tarkistusmerkki: ISO 7064 MOD 37,36 (hybridijärjestelmä) väliviivat ohittaen.
+   Havaitsee jokaisen yksittäisen merkin kirjoitusvirheen ja valtaosan vierekkäisten merkkien vaihdoista. */
+function checkChar(payload){
+  let p = 36;
+  for(const ch of payload.replace(/-/g, '')){
+    const v = ALNUM.indexOf(ch); if(v < 0) return '?';
+    let s = (p + v) % 36; if(s === 0) s = 36;
+    p = (s * 2) % 37;
+  }
+  return ALNUM[(37 - p) % 36];
+}
+function makeKoodi(theme, ids){ const p = ['K1', theme].concat(ids).join('-'); return p + '-' + checkChar(p); }
+function parseKoodi(input){
+  const fail = msg => ({ok:false, err:msg});
+  if(typeof input !== 'string' || !input.trim()) return fail('Kirjoita tai liitä koodi.');
+  if(input.length > KOODI_MAX_IN) return fail('Teksti on liian pitkä ollakseen Kotiin-koodi.');
+  let s = input.trim();
+  const i = s.toLowerCase().indexOf('kotiin=');
+  if(i !== -1) s = s.slice(i + 7);
+  try{ s = decodeURIComponent(s); }catch(e){}
+  s = s.toUpperCase().replace(/\s+/g, '');
+  const vm = /^K(\d{1,3})-/.exec(s);
+  if(!vm) return fail('Tämä ei ole Kotiin-koodi. Koodi alkaa K1-.');
+  if(vm[1] !== '1') return fail('Koodi on tehty uudemmalla versiolla (K' + vm[1] + '). Päivitä Perheenapuri.');
+  if(!KOODI_RE.test(s)) return fail('Koodin muoto ei kelpaa. Tarkista kirjoitusasu: K1-T01-A033-A051-X.');
+  const parts = s.split('-'); const cc = parts.pop(); const payload = parts.join('-');
+  if(checkChar(payload) !== cc) return fail('Tarkistusmerkki ei täsmää – koodissa on todennäköisesti kirjoitusvirhe.');
+  const theme = parts[1]; const ids = parts.slice(2);
+  if(new Set(ids).size !== ids.length) return fail('Koodissa on sama leikki kahdesti, joten sitä ei hyväksytä.');
+  const known = ids.filter(id => ACT_BY_ID[id]);
+  if(!known.length) return fail('Tämä Perheenapurin versio ei tunne koodin leikkejä. Päivitä sovellus.');
+  return {ok:true, code:s, theme, themeKnown: theme === 'T00' || !!TEEMAT[theme], known, unknown: ids.length - known.length};
+}
+function renderKoodi(r){
+  const out = $('#codeOut');
+  if(!r.ok){ out.innerHTML = `<div class="coderr" role="alert">${esc(r.err)}</div>`; return; }
+  const th = r.theme === 'T00' ? 'Ei viikon teemaa' : (TEEMAT[r.theme] || 'Teema, jota tämä versio ei vielä tunne');
+  out.innerHTML = `<div class="card codeok" style="box-shadow:none"><div class="meta"><span class="chip ok">Koodi kunnossa</span><span class="mono">${esc(r.code)}</span></div><h3 style="margin-top:8px">Viikon teema: ${esc(th)}</h3><p style="font-size:.95rem;margin-bottom:6px">Päiväkoti on valinnut nämä leikit viikon teemaan. Jatka kotona – ja kysy lapselta, miten leikki menee!</p>${r.unknown ? `<p class="src">${r.unknown} leikkiä jäi näyttämättä, koska tämä versio ei tunne niitä. Päivitä sovellus.</p>` : ''}</div><div class="stack" style="margin-top:10px">${r.known.map(id => actCard(ACT_BY_ID[id])).join('')}</div>`;
+}
+$('#codeRead').addEventListener('click', () => renderKoodi(parseKoodi($('#codeIn').value)));
+$('#codeIn').addEventListener('keydown', e => { if(e.key === 'Enter') renderKoodi(parseKoodi($('#codeIn').value)); });
+const DEMO_CODE = makeKoodi('T01', ['A033','A051','A043']);
+$('#codeIn').placeholder = 'esim. ' + DEMO_CODE;
+$('#codeDemo').addEventListener('click', () => { $('#codeIn').value = DEMO_CODE; renderKoodi(parseKoodi(DEMO_CODE)); });
+function handleKotiinHash(){
+  const h = location.hash || '';
+  if(!/^#kotiin=/i.test(h)) return false;
+  const r = parseKoodi(h.slice(1));
+  try{ history.replaceState(null, '', location.pathname + location.search + '#paivakoti'); }catch(e){}
+  show('paivakoti');
+  if(r.ok) $('#codeIn').value = r.code;
+  renderKoodi(r);
+  return true;
+}
+
+let qIdx = Math.floor(Math.random() * BETTER_Q.length);
+function renderQ(){ $('#qText').textContent = BETTER_Q[qIdx]; }
+$('#qNext').addEventListener('click', () => { qIdx = (qIdx + 1) % BETTER_Q.length; renderQ(); });
+$('#vasuPrint').addEventListener('click', () => { document.body.classList.add('print-vasu'); setTimeout(() => { window.print(); document.body.classList.remove('print-vasu'); }, 50); });
+
+/* ---------- Jaksaminen ---------- */
+$('#telList').innerHTML = TEL.map(x => `<li class="${x.sos ? 'sos' : ''}"><div><div class="nm">${esc(x.n)}</div><div class="wh">${esc(x.w)}</div></div><a class="num" href="tel:${esc(x.t)}">${esc(x.d || x.t)}</a></li>`).join('');
+
+/* ---------- Lähteet ---------- */
+$('#srcList').innerHTML = SOURCES.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><span class="what">${esc(s.w)}</span></li>`).join('');
+
+/* ---------- Käynnistys ---------- */
+loadSettings();
+$('#remember').checked = remember;
+$('#trSound').checked = soundOn;
+renderRememberInfo();
+renderAgeSel();
+$('#bIka').value = String(age);
+renderToday(); renderTip(); renderSteps(); renderBank(); renderMap(); renderRec(); renderQ();
+if(!handleKotiinHash()) show(location.hash.slice(1) || 'tanaan');
+
+/* Testejä varten: vain luku- ja luontifunktiot, ei tilaa. */
+window.Perheenapuri = Object.freeze({parseKoodi, makeKoodi, checkChar, versio:'1.0'});
+
+/* ---------- Kotivalikkoversio: vain kun sivu avataan verkko-osoitteesta ----------
+   Yksittäisenä tiedostona (file://) tämä ei tee mitään. Verkossa liitetään
+   manifest ja service worker, joka tallentaa vain sovelluksen omat tiedostot. */
+(function(){
+  const h = location.hostname;
+  const web = location.protocol === 'https:' || h === 'localhost' || h === '127.0.0.1';
+  if(!web) return;
+  const l = document.createElement('link');
+  l.rel = 'manifest'; l.href = 'manifest.webmanifest';
+  document.head.appendChild(l);
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+})();
+})();
+</script>
+</body>
+</html>
